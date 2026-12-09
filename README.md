@@ -29,7 +29,7 @@ npm run prisma:deploy
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). The setup check reports missing settings without printing their values. See [local setup](docs/LOCAL_SETUP.md) for more details.
+Open [http://gitlens-six.vercel.app](http://gitlens-six.vercel.app). The setup check reports missing settings without printing their values. See [local setup](docs/LOCAL_SETUP.md) for more details.
 
 ## AI providers
 
