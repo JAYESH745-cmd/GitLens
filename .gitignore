@@ -19,7 +19,7 @@
 # TypeScript
 *.tsbuildinfo
 next-env.d.ts
-
+.env.example 
 # Logs
 *.log
 npm-debug.log*
