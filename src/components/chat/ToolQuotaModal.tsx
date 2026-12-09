@@ -94,14 +94,12 @@ export function ToolQuotaModal({
                     </div>
 
                     <p className="text-zinc-400 text-sm mt-4 leading-relaxed">
-                        {isQueryAllowance ? "Each question uses one Codyn query. Premium models also use the separate premium daily allowance shown above." : "Each billable tool execution uses at least one unit. Direct answers do not reduce this tool allowance."}
+                        {isQueryAllowance ? "Each question uses one GitLens query. Premium models also use the separate premium daily allowance shown above." : "Each billable tool execution uses at least one unit. Direct answers do not reduce this tool allowance."}
                     </p>
                     <p className="text-zinc-500 text-xs mt-2 leading-relaxed">
                         {authNote} {isQueryAllowance ? "" : "Repo and profile tool allowances are separate."}
                     </p>
-                    <p className="text-zinc-500 text-xs mt-2 leading-relaxed">
-                        Need extended limits? Contact {supportEmail}.
-                    </p>
+                    {supportEmail && <p className="text-zinc-500 text-xs mt-2 leading-relaxed">Need extended limits? Contact {supportEmail}.</p>}
 
                     <div className="mt-6 flex gap-3">
                         {isQueryAllowance && isExhausted && audience === "authenticated" && (

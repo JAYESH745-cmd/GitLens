@@ -1,6 +1,6 @@
 {
-    "name": "Codyn - AI-Powered Repository Intelligence",
-    "short_name": "Codyn",
+    "name": "GitLens - AI-Powered Repository Intelligence",
+    "short_name": "GitLens",
     "description": "Stop reading code. Start talking to it. AI-powered repository chat and analysis.",
     "start_url": "/",
     "scope": "/",

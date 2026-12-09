@@ -33,7 +33,7 @@ export default async function AdminDashboardPage() {
             Admin Command Center
           </h1>
           <p className="text-zinc-400 max-w-2xl">
-            Unified management for Codyn content, analytics, and system performance.
+            Unified management for GitLens content, analytics, and system performance.
           </p>
         </div>
         <div className="flex items-center gap-2 px-4 py-2 bg-green-500/10 border border-green-500/20 rounded-full">

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { generateAnswerStream } from "@/app/actions";
+import { repositoryChatStream, type RepositoryChatAction } from "@/lib/services/repository-chat";
+import { parseRepositoryInput } from "@/lib/codyn-dashboard";
 import { trackAuthenticatedQueryEvent, trackEvent } from "@/lib/analytics";
 import { auth } from "@/lib/auth";
 import { consumeToolBudgetUsage, getToolBudgetUsage, type CacheAudience } from "@/lib/cache";
@@ -12,8 +13,6 @@ import {
 import { getInvalidSessionApiError, getSessionAuthState, getSessionUserId } from "@/lib/session-guard";
 import type { StreamUpdate } from "@/lib/streaming-types";
 import { prisma } from "@/lib/db";
-import type { ModelPreference } from "@/lib/ai-client";
-import { normalizeModelPreference, resolveVisualModelPreference } from "@/lib/visual-intent";
 import { consumeDailyQuery, getUserEntitlement } from "@/lib/plans";
 
 function getErrorMessage(error: unknown, fallback: string): string {
@@ -44,31 +43,21 @@ export async function POST(req: NextRequest) {
         const anonCookieIdToSet = shouldSetAnonCookie ? getAnonymousCookieIdFromActorId(actorId) : null;
 
         const body = await req.json();
-        const { query, repoDetails, filePaths, fileShas, history, profileData, modelPreference, runId, revision } = body;
+        const { query, repoDetails, history, runId, action } = body;
         const normalizedQuery = typeof query === "string" ? query : "";
-        const requestedModelPreference = normalizeModelPreference(modelPreference) as ModelPreference;
-        if (!normalizedQuery.trim() || typeof repoDetails?.owner !== "string" || typeof repoDetails?.repo !== "string") {
+        if (!normalizedQuery.trim() || normalizedQuery.length > 4000 || typeof repoDetails?.owner !== "string" || typeof repoDetails?.repo !== "string" || !parseRepositoryInput(`${repoDetails.owner}/${repoDetails.repo}`) || (action !== undefined && !["chat", "summary", "similar"].includes(action))) {
             return NextResponse.json({ error: "A question and repository are required." }, { status: 400 });
         }
         const entitlement = await getUserEntitlement(userId);
-        if (requestedModelPreference.startsWith("nebius:") && !entitlement.modelIds.includes(requestedModelPreference.slice(7))) {
-            return NextResponse.json({ error: "This model is not included in your active plan." }, { status: 403 });
-        }
-        const visualRouting = resolveVisualModelPreference(requestedModelPreference, normalizedQuery, Boolean(userId));
-        const effectiveModelPreference = visualRouting.effectiveModelPreference;
-
-        if (requestedModelPreference === "thinking" && !userId) {
-            return NextResponse.json(
-                {
-                    error: "Login required for Thinking mode.",
-                    code: "LOGIN_REQUIRED_THINKING_MODE",
-                },
-                { status: 401 }
-            );
+        const premium = Boolean(userId && entitlement.expiresAt);
+        const selectedAction: RepositoryChatAction = action || "chat";
+        const providerKey = premium ? process.env.OPENAI_API_KEY : process.env.GEMINI_API_KEY;
+        if (selectedAction !== "similar" && (!providerKey || providerKey.startsWith("your_"))) {
+            return NextResponse.json({ error: `${premium ? "OPENAI_API_KEY" : "GEMINI_API_KEY"} is not configured on the server.` }, { status: 503 });
         }
 
         const usage = await getToolBudgetUsage("repo", audience, actorId);
-        const disableToolCalls = !entitlement.expiresAt && usage.remaining <= 0;
+        if (!userId && usage.remaining <= 0) return NextResponse.json({ error: "Anonymous chat limit reached. Sign in to continue.", code: "ANON_USAGE_LIMIT_EXCEEDED" }, { status: 429 });
 
         const userAgent = req.headers.get("user-agent") ?? "";
         const country = req.headers.get("x-vercel-ip-country") ?? "Unknown";
@@ -85,12 +74,6 @@ export async function POST(req: NextRequest) {
             await trackEvent(actorId, "query", { country, device, userAgent });
         }
 
-        let normalizedFileShas: Record<string, string> | undefined;
-        if (fileShas && typeof fileShas === "object") {
-            const normalizedEntries: Array<[string, string]> = Object.entries(fileShas as Record<string, unknown>)
-                .flatMap(([path, sha]) => (typeof sha === "string" && sha.length > 0 ? [[path, sha]] : []));
-            normalizedFileShas = Object.fromEntries(normalizedEntries);
-        }
         const owner = typeof repoDetails?.owner === "string" ? repoDetails.owner : undefined;
         const repo = typeof repoDetails?.repo === "string" ? repoDetails.repo : undefined;
         const queryPreview = normalizedQuery ? normalizedQuery.slice(0, 160) : undefined;
@@ -105,10 +88,11 @@ export async function POST(req: NextRequest) {
                 return NextResponse.json({ error: "Invalid runId" }, { status: 403 });
             }
         }
-        const dailyAllowance = userId ? await consumeDailyQuery(userId, entitlement.dailyQueryLimit, requestedModelPreference.startsWith("nebius:"), entitlement.premiumDailyQueryLimit, requestedModelPreference, "repo") : "ok";
+        const dailyAllowance = userId ? await consumeDailyQuery(userId, entitlement.dailyQueryLimit, premium && selectedAction !== "similar", entitlement.premiumDailyQueryLimit, premium ? "openai" : "gemini", "repo") : "ok";
         if (dailyAllowance !== "ok") {
-            return NextResponse.json({ error: dailyAllowance === "nebius" ? `Premium model limit reached (${entitlement.premiumDailyQueryLimit} per day). Try again tomorrow or switch to Gemini.` : "Daily query limit reached. Try again tomorrow or upgrade your plan.", code: dailyAllowance === "nebius" ? "NEBIUS_DAILY_LIMIT" : "DAILY_QUERY_LIMIT" }, { status: 429 });
+            return NextResponse.json({ error: dailyAllowance === "nebius" ? `Premium model limit reached (${entitlement.premiumDailyQueryLimit} per day). Try again tomorrow.` : "Daily query limit reached. Try again tomorrow or upgrade your plan.", code: dailyAllowance === "nebius" ? "NEBIUS_DAILY_LIMIT" : "DAILY_QUERY_LIMIT" }, { status: 429 });
         }
+        if (!userId) await consumeToolBudgetUsage("repo", audience, actorId, 1);
 
         const stream = new ReadableStream({
             async start(controller) {
@@ -121,42 +105,13 @@ export async function POST(req: NextRequest) {
                 };
 
                 try {
-                    let toolUnitsConsumed = 0;
                     let contentText = "";
                     let lastPersistAt = 0;
                     const persistEveryMs = 400;
 
-                    if (visualRouting.autoPromotedToThinking) {
-                        const status: StreamUpdate = {
-                            type: "status",
-                            message: "Detected visual request. Using high-detail diagram mode.",
-                            progress: 18,
-                        };
-                        safeEnqueue(JSON.stringify(status) + "\n");
-                    } else if (visualRouting.fellBackToFlashForAnonymous) {
-                        const status: StreamUpdate = {
-                            type: "status",
-                            message: "Sign in to unlock higher-detail diagram mode. Continuing in Flash mode.",
-                            progress: 18,
-                        };
-                        safeEnqueue(JSON.stringify(status) + "\n");
-                    }
-
-                    const hasRevision = typeof revision === "string" && revision.length > 0;
-                    const generator = hasRevision
-                        ? generateAnswerStream(
-                            normalizedQuery, repoDetails, filePaths, normalizedFileShas, audience, actorId,
-                            history, profileData, effectiveModelPreference, disableToolCalls, revision,
-                        )
-                        : generateAnswerStream(
-                            normalizedQuery, repoDetails, filePaths, normalizedFileShas, audience, actorId,
-                            history, profileData, effectiveModelPreference, disableToolCalls,
-                        );
+                    const generator = repositoryChatStream({ owner: repoDetails.owner, repo: repoDetails.repo, question: normalizedQuery, action: selectedAction, premium, actorId, accessToken: session?.accessToken, history: Array.isArray(history) ? history : [] });
 
                     for await (const chunk of generator) {
-                        if (chunk.type === "tool" && chunk.billable !== false && chunk.name !== "googleSearch") {
-                            toolUnitsConsumed += Math.max(1, chunk.usageUnits ?? 1);
-                        }
                         if (chunk.type === "content") {
                             if (!contentText && chunk.text) {
                                 contentText = chunk.text.trimStart();
@@ -184,9 +139,6 @@ export async function POST(req: NextRequest) {
                         // Serialize chunk to JSON and add newline for framing
                         const data = JSON.stringify(chunk) + "\n";
                         safeEnqueue(data);
-                    }
-                    if (!disableToolCalls && toolUnitsConsumed > 0) {
-                        await consumeToolBudgetUsage("repo", audience, actorId, toolUnitsConsumed);
                     }
                     controller.close();
                 } catch (error: unknown) {

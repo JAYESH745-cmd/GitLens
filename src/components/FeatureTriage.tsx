@@ -59,7 +59,7 @@ export const FeatureTriage: React.FC = () => {
           </h2>
 
           <p className="mt-6 text-white/60 text-base leading-[1.6] max-w-md">
-            Codyn reads <span className="text-[#8deaff]">complete files</span>, retains dependency relationships, and routes noise away from signal. Understand complex architecture without cloning or opening 100 tabs.
+            GitLens reads <span className="text-[#8deaff]">complete files</span>, retains dependency relationships, and routes noise away from signal. Understand complex architecture without cloning or opening 100 tabs.
           </p>
 
           <div className="mt-8 flex flex-wrap gap-2.5">

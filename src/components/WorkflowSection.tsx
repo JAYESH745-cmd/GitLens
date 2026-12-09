@@ -7,7 +7,7 @@ const steps = [
   {
     number: '01',
     label: 'Connect',
-    title: 'Point Codyn at a repository',
+    title: 'Point GitLens at a repository',
     description: 'Paste a GitHub URL. Public repositories start instantly; private repositories connect with scoped access.',
     detail: 'Repository verified',
     icon: GitBranch,
@@ -16,7 +16,7 @@ const steps = [
     number: '02',
     label: 'Map',
     title: 'Build complete code context',
-    description: 'Codyn reads whole files and traces imports, control flow, and dependencies without flattening the code into fragments.',
+    description: 'GitLens reads whole files and traces imports, control flow, and dependencies without flattening the code into fragments.',
     detail: '34 files mapped',
     icon: Layers3,
   },

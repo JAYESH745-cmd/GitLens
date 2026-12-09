@@ -20,19 +20,20 @@ import SecurityBanner from "@/components/SecurityBanner";
 import JsonLdScript from "@/components/JsonLdScript";
 import { FAQ_PAGE_ITEMS } from "@/lib/faq-data";
 import { getCanonicalSiteUrl } from "@/lib/site-url";
+import { getProjectRepositoryUrl } from "@/lib/project-links";
 
 export const metadata: Metadata = createSeoMetadata({
   title: "About",
   description:
-    "Codyn is an open-source, browser-first platform for GitHub repository analysis, architecture understanding, code review, and security scanning.",
+    "GitLens is an open-source, browser-first platform for GitHub repository analysis, architecture understanding, code review, and security scanning.",
   canonical: "/about",
   ogImage: buildOgImageUrl("marketing", { variant: "about" }),
-  ogTitle: "About Codyn",
+  ogTitle: "About GitLens",
   ogDescription:
-    "Learn how Codyn delivers full-context repository analysis, AI code review, and security scanning.",
+    "Learn how GitLens delivers full-context repository analysis, AI code review, and security scanning.",
   keywords: [
-    "Codyn",
-    "About Codyn",
+    "GitLens",
+    "About GitLens",
     "Agentic CAG",
     "GitHub repository analysis",
     "AI code review",
@@ -108,7 +109,7 @@ const workflowSteps = [
   },
   {
     title: "Agentic CAG builds context",
-    description: "Codyn selects full, relevant files to retain true architecture and logic flow.",
+    description: "GitLens selects full, relevant files to retain true architecture and logic flow.",
   },
   {
     title: "Analyze and visualize",
@@ -124,63 +125,64 @@ const galleryItems = [
   {
     title: "Landing & discovery",
     description: "Explore trending repositories and start instantly from a URL.",
-    image: "/assets/landing_page.png",
+    tags: ["GitHub URL", "Repository", "Start chat"],
   },
   {
     title: "Repository profile intelligence",
     description: "See core metadata, tech stack, and key findings at a glance.",
-    image: "/assets/repo_profile.png",
+    tags: ["Summary", "Files", "Context"],
   },
   {
     title: "Architecture & flow visuals",
     description: "Follow the system path with flowcharts and dependency mapping.",
-    image: "/assets/architecture_example.png",
+    tags: ["Modules", "Imports", "Dependencies"],
   },
   {
     title: "Security reporting",
     description: "Prioritize vulnerabilities with context-aware findings.",
-    image: "/assets/security_report.png",
+    tags: ["Findings", "Evidence", "Review"],
   },
   {
     title: "Dashboards for ongoing work",
     description: "Track repositories, scans, and progress over time.",
-    image: "/assets/dashboard_overview.png",
+    tags: ["Repositories", "Scans", "History"],
   },
   {
     title: "Capabilities overview",
-    description: "Everything Codyn can do in one view.",
-    image: "/og.png",
+    description: "Everything GitLens can do in one view.",
+    tags: ["Chat", "Discover", "Analyze"],
   },
 ];
 
 const aboutFaqItems = [
   ...FAQ_PAGE_ITEMS.slice(0, 3),
   {
-    question: "Who built Codyn?",
+    question: "Who built GitLens?",
     answer:
-      "Codyn is maintained in the Codyn repository and incorporates the MIT-licensed RepoMind foundation with full upstream attribution.",
+      "GitLens is maintained in the GitLens repository and incorporates the MIT-licensed RepoMind foundation with full upstream attribution.",
   },
 ];
 
 export default function AboutPage() {
   const baseUrl = getCanonicalSiteUrl();
+  const projectRepositoryUrl = getProjectRepositoryUrl();
   const projectSchema = {
     "@context": "https://schema.org",
     "@type": "SoftwareSourceCode",
-    name: "Codyn",
+    name: "GitLens",
     description: "Open-source repository intelligence for architecture, code review, and security analysis.",
-    codeRepository: "https://github.com/DEVAANSH001/Codyn",
+    ...(projectRepositoryUrl ? { codeRepository: projectRepositoryUrl } : {}),
     license: "https://opensource.org/license/mit",
     url: `${baseUrl}/about`,
   };
   const aboutSchema = {
     "@context": "https://schema.org",
     "@type": "AboutPage",
-    name: "About Codyn",
+    name: "About GitLens",
     url: `${baseUrl}/about`,
     mainEntity: {
       "@type": "SoftwareApplication",
-      name: "Codyn",
+      name: "GitLens",
       applicationCategory: "DeveloperApplication",
       operatingSystem: "Web",
       url: baseUrl,
@@ -189,7 +191,7 @@ export default function AboutPage() {
         price: "0",
         priceCurrency: "USD",
       },
-      creator: { "@type": "Organization", name: "Codyn" },
+      creator: { "@type": "Organization", name: "GitLens" },
     },
   };
 
@@ -207,32 +209,32 @@ export default function AboutPage() {
               Open-source repository intelligence
             </div>
             <h1 className="text-4xl md:text-6xl font-bold tracking-tight mb-6">
-              About Codyn
+              About GitLens
             </h1>
             <p className="text-lg text-zinc-300 leading-relaxed mb-6">
-              Codyn is an open-source, browser-first platform for understanding GitHub repositories and developer profiles through Agentic Context-Augmented Generation (CAG). It lets developers build full mental models without cloning, running, or spelunking through endless files.
+              GitLens is an open-source, browser-first platform for understanding GitHub repositories and developer profiles through Agentic Context-Augmented Generation (CAG). It lets developers build full mental models without cloning, running, or spelunking through endless files.
             </p>
             <p className="text-zinc-400 leading-relaxed mb-8">
-              The mission is simple: stop reading code in fragments and start understanding it end-to-end. Codyn connects architecture, dependencies, and behavior into answers you can act on quickly.
+              The mission is simple: stop reading code in fragments and start understanding it end-to-end. GitLens connects architecture, dependencies, and behavior into answers you can act on quickly.
             </p>
             <p className="text-sm text-zinc-500 mb-8">
-              Codyn integrates the MIT-licensed RepoMind foundation and preserves its upstream attribution.
+              GitLens integrates the MIT-licensed RepoMind foundation and preserves its upstream attribution.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/chat"
                 className="px-6 py-3 rounded-xl bg-white text-black font-semibold hover:bg-zinc-200 transition-colors"
               >
-                Try Codyn
+                Try GitLens
               </Link>
-              <a
-                href="https://github.com/DEVAANSH001/Codyn"
+              {projectRepositoryUrl && <a
+                href={projectRepositoryUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-6 py-3 rounded-xl border border-zinc-700 text-zinc-200 hover:bg-zinc-900 transition-colors"
               >
                 View on GitHub
-              </a>
+              </a>}
             </div>
             <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-4">
@@ -259,15 +261,7 @@ export default function AboutPage() {
           <div className="relative">
             <div className="absolute -inset-4 bg-gradient-to-b from-blue-500/20 to-cyan-500/5 blur-2xl rounded-3xl" />
             <div className="relative rounded-3xl border border-zinc-800 bg-zinc-950 overflow-hidden shadow-2xl">
-              <div className="relative w-full pt-[56.25%]">
-                <iframe
-                  src="https://www.youtube.com/embed/3f66xlgpjw0"
-                  title="Codyn demo"
-                  className="absolute inset-0 h-full w-full"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                />
-              </div>
+              <Image src="/og.png" alt="GitLens repository intelligence" width={1728} height={910} className="h-auto w-full" />
             </div>
             <div className="mt-6 grid grid-cols-2 gap-4">
               <div className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-4">
@@ -297,7 +291,7 @@ export default function AboutPage() {
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-4">
-              Who Codyn Is For
+              Who GitLens Is For
             </h2>
             <p className="text-zinc-400 text-lg">
               Built for developers who need fast clarity, not another slow setup cycle.
@@ -327,10 +321,10 @@ export default function AboutPage() {
         <div className="max-w-6xl mx-auto">
           <div>
             <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-4">
-              What Codyn Does
+              What GitLens Does
             </h2>
             <p className="text-zinc-400 text-lg mb-8">
-              From architecture clarity to security insights, Codyn turns entire repositories into an understandable, actionable narrative.
+              From architecture clarity to security insights, GitLens turns entire repositories into an understandable, actionable narrative.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {capabilityCards.map((item) => {
@@ -356,7 +350,7 @@ export default function AboutPage() {
       <section className="relative z-10 px-6 py-20 border-t border-white/5">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-4">How Codyn Works</h2>
+            <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-4">How GitLens Works</h2>
             <p className="text-zinc-400 text-lg">
               A workflow designed for understanding, not just retrieval.
             </p>
@@ -374,14 +368,14 @@ export default function AboutPage() {
             ))}
           </div>
           <div className="mt-10 grid grid-cols-1 lg:grid-cols-[1.2fr_0.8fr] gap-6 items-center">
-            <div className="rounded-3xl border border-zinc-800 bg-zinc-900/30 p-4">
-              <Image
-                src="/assets/architecture_example.png"
-                alt="Architecture visualization example"
-                width={1000}
-                height={720}
-                className="w-full h-auto rounded-2xl"
-              />
+            <div className="rounded-3xl border border-zinc-800 bg-zinc-900/30 p-8" aria-label="Illustration of repository dependencies">
+              <div className="mx-auto flex max-w-md flex-col items-center gap-4 text-center text-sm">
+                <span className="rounded-xl border border-cyan-400/30 bg-cyan-400/10 px-6 py-3 text-cyan-200">Repository entry point</span>
+                <span className="h-8 w-px bg-cyan-400/40" />
+                <span className="rounded-xl border border-white/15 bg-zinc-950 px-6 py-3 text-white">Application modules</span>
+                <span className="h-8 w-px bg-cyan-400/40" />
+                <div className="grid w-full grid-cols-3 gap-3 text-xs text-zinc-300">{["Services", "Data", "Tests"].map(label => <span key={label} className="rounded-xl border border-white/10 bg-zinc-950 px-2 py-3">{label}</span>)}</div>
+              </div>
             </div>
             <div className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-6">
               <div className="flex items-center gap-3 mb-3">
@@ -389,7 +383,7 @@ export default function AboutPage() {
                 <h3 className="text-xl font-semibold">Architecture-first answers</h3>
               </div>
               <p className="text-zinc-400 text-sm leading-relaxed">
-                Codyn connects entrypoints, services, and dependencies so you can reason about behavior end-to-end, not just isolated files.
+                GitLens connects entrypoints, services, and dependencies so you can reason about behavior end-to-end, not just isolated files.
               </p>
               <div className="mt-4 flex items-center gap-2 text-xs text-zinc-500">
                 <Rocket className="w-4 h-4" />
@@ -403,9 +397,9 @@ export default function AboutPage() {
       <section className="relative z-10 px-6 py-20 bg-zinc-950 border-t border-white/5">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-4">Product Visuals</h2>
+            <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-4">Explore GitLens</h2>
             <p className="text-zinc-400 text-lg">
-              Screens and flows from Codyn in action.
+              Tools for navigating and understanding repositories.
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -414,14 +408,8 @@ export default function AboutPage() {
                 key={item.title}
                 className="rounded-3xl border border-zinc-800 bg-zinc-900/40 p-4"
               >
-                <div className="rounded-2xl overflow-hidden border border-zinc-800">
-                  <Image
-                    src={item.image}
-                    alt={item.title}
-                    width={960}
-                    height={720}
-                    className="w-full h-auto"
-                  />
+                <div className="flex min-h-32 flex-wrap content-center gap-2 rounded-2xl border border-zinc-800 bg-gradient-to-br from-cyan-950/40 to-zinc-950 p-6" aria-hidden="true">
+                  {item.tags.map(tag => <span key={tag} className="rounded-lg border border-cyan-400/20 bg-black/30 px-3 py-2 text-xs font-medium text-cyan-100">{tag}</span>)}
                 </div>
                 <div className="mt-4">
                   <h3 className="text-lg font-semibold mb-1">{item.title}</h3>
@@ -435,15 +423,11 @@ export default function AboutPage() {
 
       <section className="relative z-10 px-6 py-20 border-t border-white/5">
         <div className="max-w-6xl mx-auto grid lg:grid-cols-[0.9fr_1.1fr] gap-10 items-center">
-          <div className="rounded-3xl border border-zinc-800 bg-zinc-900/40 p-4">
-            <Image
-              src="/assets/cag_vs_rag.gif"
-              alt="Agentic CAG vs traditional RAG"
-              width={900}
-              height={720}
-              unoptimized
-              className="w-full h-auto rounded-2xl"
-            />
+          <div className="rounded-3xl border border-zinc-800 bg-zinc-900/40 p-8">
+            <div className="rounded-2xl border border-cyan-400/20 bg-zinc-950 p-6">
+              <p className="text-xs font-semibold uppercase tracking-widest text-cyan-300">Repository context</p>
+              <div className="mt-5 space-y-3 text-sm text-zinc-300">{["Select relevant files", "Read source at a revision", "Answer with supporting paths"].map((step, index) => <div key={step} className="flex items-center gap-3 rounded-lg border border-white/10 p-3"><span className="text-cyan-300">0{index + 1}</span>{step}</div>)}</div>
+            </div>
           </div>
           <div>
             <div className="inline-flex items-center gap-2 px-4 py-1 border border-blue-500/30 rounded-full text-xs uppercase tracking-[0.3em] text-blue-300 mb-4">
@@ -453,7 +437,7 @@ export default function AboutPage() {
               Full Context Beats Fragmented Retrieval
             </h2>
             <p className="text-zinc-400 text-lg mb-6">
-              Standard &quot;chat with your code&quot; tools often rely on RAG-style chunking. Codyn uses Agentic CAG to pull complete, relevant files so the model sees the real architecture and logic flow.
+              Standard &quot;chat with your code&quot; tools often rely on RAG-style chunking. GitLens uses Agentic CAG to pull complete, relevant files so the model sees the real architecture and logic flow.
             </p>
             <ul className="space-y-3 text-sm text-zinc-300">
               <li className="flex items-start gap-3">
@@ -485,20 +469,20 @@ export default function AboutPage() {
               Built on a proven foundation
             </h2>
             <p className="text-zinc-300 text-lg leading-relaxed mb-4">
-              Codyn brings a distinct product experience and visual system to a complete repository-intelligence stack: full-context chat, architecture exploration, code review, security scanning, reports, and team history.
+              GitLens brings a distinct product experience and visual system to a complete repository-intelligence stack: full-context chat, architecture exploration, code review, security scanning, reports, and team history.
             </p>
             <p className="text-zinc-400 leading-relaxed mb-6">
-              Its application foundation comes from the MIT-licensed RepoMind project. That upstream work remains credited in the source tree while Codyn owns the product identity, integration, and ongoing evolution.
+              Its application foundation comes from the MIT-licensed RepoMind project. That upstream work remains credited in the source tree while GitLens owns the product identity, integration, and ongoing evolution.
             </p>
             <div className="flex flex-wrap gap-3">
-              <a
-                href="https://github.com/DEVAANSH001/Codyn"
+              {projectRepositoryUrl && <a
+                href={projectRepositoryUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-5 py-2 rounded-xl border border-zinc-700 text-zinc-200 hover:bg-zinc-900 transition-colors"
               >
-                Codyn on GitHub
-              </a>
+                GitLens on GitHub
+              </a>}
               <a
                 href="https://github.com/403errors/repomind"
                 target="_blank"
@@ -511,7 +495,7 @@ export default function AboutPage() {
                 href="/chat"
                 className="px-5 py-2 rounded-xl bg-white text-black font-semibold hover:bg-zinc-200 transition-colors"
               >
-                Try Codyn
+                Try GitLens
               </Link>
             </div>
           </div>
@@ -519,7 +503,7 @@ export default function AboutPage() {
             <div className="flex items-center gap-3 mb-4">
               <Image
                 src="/icon.svg"
-                alt="Codyn logo"
+                alt="GitLens logo"
                 width={64}
                 height={64}
                 className="rounded-2xl"
@@ -531,15 +515,13 @@ export default function AboutPage() {
             </div>
             <div className="space-y-4 text-sm text-zinc-400">
               <p>
-                Codyn is live and free to use for public repository analysis, with fair-use limits on heavy tool calls to keep the platform fast and accessible.
+                GitLens is live and free to use for public repository analysis, with fair-use limits on heavy tool calls to keep the platform fast and accessible.
               </p>
               <p>
                 Anonymous users can run Lite analysis, while signed-in users unlock higher limits and Thinking mode for deeper context.
               </p>
             </div>
-            <div className="mt-6 rounded-2xl border border-zinc-800 bg-zinc-950 p-4 text-xs text-zinc-500">
-              <span className="text-zinc-300 font-semibold">Open source repo:</span> github.com/DEVAANSH001/Codyn
-            </div>
+            {projectRepositoryUrl && <div className="mt-6 rounded-2xl border border-zinc-800 bg-zinc-950 p-4 text-xs text-zinc-500"><span className="text-zinc-300 font-semibold">Project repo:</span> {projectRepositoryUrl}</div>}
           </div>
         </div>
       </section>
@@ -550,7 +532,7 @@ export default function AboutPage() {
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-10">
             <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-4">Frequently Asked</h2>
-            <p className="text-zinc-400 text-lg">Quick answers from the Codyn workflow.</p>
+            <p className="text-zinc-400 text-lg">Quick answers from the GitLens workflow.</p>
           </div>
           <div className="space-y-4">
             {aboutFaqItems.map((item) => (
@@ -572,7 +554,7 @@ export default function AboutPage() {
             Ready to explore
           </div>
           <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-4">
-            Try Codyn on your next repository
+            Try GitLens on your next repository
           </h2>
           <p className="text-zinc-400 text-lg mb-8">
             Paste a GitHub URL and get architecture, review, and security insights instantly.
@@ -582,7 +564,7 @@ export default function AboutPage() {
               href="/chat"
               className="px-6 py-3 rounded-xl bg-white text-black font-semibold hover:bg-zinc-200 transition-colors"
             >
-              Try Codyn
+              Try GitLens
             </Link>
             <Link
               href="/github-repository-analysis"

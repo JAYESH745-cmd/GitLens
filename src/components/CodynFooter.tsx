@@ -18,9 +18,12 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import Link from "next/link";
+import { getProjectRepositoryUrl } from "@/lib/project-links";
+
+const projectRepositoryUrl = getProjectRepositoryUrl();
 
 const socialLinks = [
-    { name: "GitHub", icon: Github, href: "https://github.com/DEVAANSH001/Codyn" },
+    { name: "GitHub", icon: Github, href: projectRepositoryUrl },
     { name: "Twitter", icon: Twitter },
     { name: "LinkedIn", icon: Linkedin },
 ];
@@ -42,17 +45,16 @@ export const footerLinks = {
         { name: "AI Code Review Tool", href: "/ai-code-review-tool" },
         { name: "Security Scanner", href: "/security-scanner" },
     ],
-    media: [
-        { name: "GitHub Repository", href: "https://github.com/DEVAANSH001/Codyn" },
-    ]
+    media: projectRepositoryUrl ? [{ name: "GitHub Repository", href: projectRepositoryUrl }] : []
 };
 
 export default function Footer() {
     const [isOpen, setIsOpen] = useState(false);
     const [copied, setCopied] = useState(false);
-    const contactUrl = "https://github.com/DEVAANSH001/Codyn/issues/new";
+    const contactUrl = projectRepositoryUrl ? `${projectRepositoryUrl}/issues/new` : null;
 
     const handleCopy = () => {
+        if (!contactUrl) return;
         navigator.clipboard.writeText(contactUrl);
         setCopied(true);
         toast.success("Email copied to clipboard!");
@@ -72,7 +74,7 @@ export default function Footer() {
                     <div className="lg:col-span-4 space-y-6">
                         <Link href="/" className="flex items-center gap-3 group">
                             <div>
-                                <h2 className="text-xl font-bold text-white tracking-tight group-hover:text-cyan-400 transition-colors">Codyn</h2>
+                                <h2 className="text-xl font-bold text-white tracking-tight group-hover:text-cyan-400 transition-colors">GitLens</h2>
                                 <p className="text-zinc-500 text-xs font-medium uppercase tracking-widest">Repository Intelligence</p>
                             </div>
                         </Link>
@@ -212,7 +214,7 @@ export default function Footer() {
                 <div className="pt-8 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-6">
                     <div className="flex flex-col md:flex-row items-center gap-4 md:gap-8">
                         <p className="text-zinc-600 text-[11px] font-medium tracking-tight">
-                            © {new Date().getFullYear()} CODYN. BUILT BY DEVELOPERS FOR DEVELOPERS.
+                            © {new Date().getFullYear()} GITLENS. BUILT BY DEVELOPERS FOR DEVELOPERS.
                         </p>
                         <div className="flex items-center gap-4 text-zinc-500 text-[11px] font-medium">
                             <span className="flex items-center gap-1.5 cursor-default hover:text-zinc-300 transition-colors">
@@ -280,10 +282,11 @@ export default function Footer() {
                                                 <Mail className="w-4 h-4" />
                                             </div>
                                             <code className="flex-1 text-zinc-300 font-mono text-xs overflow-hidden text-ellipsis whitespace-nowrap">
-                                                GitHub issue tracker
+                                                {contactUrl ? "GitHub issue tracker" : "Contact information not configured"}
                                             </code>
                                             <button
                                                 onClick={handleCopy}
+                                                disabled={!contactUrl}
                                                 className="p-2 text-zinc-400 hover:text-white hover:bg-white/10 rounded-lg transition-all"
                                                 title="Copy contact link"
                                             >
@@ -298,10 +301,11 @@ export default function Footer() {
 
                                     <div className="flex gap-3 pt-2">
                                         <button
-                                            onClick={() => window.location.href = contactUrl}
+                                            onClick={() => { if (contactUrl) window.location.href = contactUrl; }}
+                                            disabled={!contactUrl}
                                             className="flex-1 px-6 py-3 bg-white text-black rounded-2xl font-bold hover:bg-zinc-100 transition-all text-sm shadow-[0_0_20px_-5px_rgba(255,255,255,0.3)] active:scale-[0.98]"
                                         >
-                                            Send Direct Email
+                                            Open issue tracker
                                         </button>
                                         <button
                                             onClick={() => setIsOpen(false)}

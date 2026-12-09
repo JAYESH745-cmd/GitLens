@@ -1,6 +1,7 @@
 import type { NextAuthConfig } from "next-auth";
 import GitHub from "next-auth/providers/github";
 import { INVALID_SESSION_ERROR_CODE } from "./session-guard";
+import { isAdminUser } from "./admin-auth";
 
 const authConfig: NextAuthConfig = {
     trustHost: true,
@@ -49,6 +50,9 @@ const authConfig: NextAuthConfig = {
             }
             if (typeof token.username === "string" && session.user) {
                 session.user.username = token.username;
+            }
+            if (session.user) {
+                (session.user as typeof session.user & { isAdmin?: boolean }).isAdmin = isAdminUser(session);
             }
             if (typeof token.accessToken === "string") {
                 session.accessToken = token.accessToken;

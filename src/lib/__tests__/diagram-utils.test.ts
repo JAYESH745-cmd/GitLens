@@ -51,7 +51,7 @@ describe("validateMermaidSyntax", () => {
     });
 
     it("validates a mindmap", () => {
-        const result = validateMermaidSyntax("mindmap\n  root((Codyn))");
+        const result = validateMermaidSyntax("mindmap\n  root((GitLens))");
         expect(result.valid).toBe(true);
     });
 
@@ -83,13 +83,13 @@ describe("sanitizeMermaidCode", () => {
 
     it("preserves mindmap indentation", () => {
         const result = sanitizeMermaidCode(`mindmap
-  Codyn
+  GitLens
     API
     UI
 `);
 
         expect(result).toContain("mindmap");
-        expect(result).toContain("\n  Codyn");
+        expect(result).toContain("\n  GitLens");
         expect(result).toContain("\n    API");
     });
 
@@ -157,7 +157,7 @@ describe("extractDiagramType", () => {
     });
 
     it("extracts 'mindmap'", () => {
-        expect(extractDiagramType("mindmap\n  root((Codyn))")).toBe("mindmap");
+        expect(extractDiagramType("mindmap\n  root((GitLens))")).toBe("mindmap");
     });
 
     it("extracts 'xychart' from xychart-beta alias", () => {
@@ -368,13 +368,13 @@ describe("generateMermaidFromJSON", () => {
             diagramType: "mindmap",
             payload: {
                 root: {
-                    label: "Codyn",
+                    label: "GitLens",
                     children: [{ label: "API" }, { label: "UI" }],
                 },
             },
         });
         expect(result).toContain("mindmap");
-        expect(result).toContain("Codyn");
+        expect(result).toContain("GitLens");
         expect(result).toContain("API");
         expect(result).not.toContain("root((");
     });

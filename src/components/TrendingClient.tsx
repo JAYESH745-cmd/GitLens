@@ -205,7 +205,7 @@ export default function TrendingClient({ initialRepos, currentTier }: TrendingCl
                                 </div>
                                 <Link 
                                     href={`/chat?q=${repo.owner}/${repo.repo}`}
-                                    aria-label={`Analyze ${repo.owner}/${repo.repo} with Codyn`}
+                                    aria-label={`Analyze ${repo.owner}/${repo.repo} with GitLens`}
                                     className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-white text-black text-xs font-bold hover:bg-zinc-200 transition-colors shadow-xl"
                                 >
                                     <MessageSquare size={12} />

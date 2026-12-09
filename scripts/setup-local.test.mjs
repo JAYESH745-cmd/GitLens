@@ -31,7 +31,7 @@ test("empty existing definitions and copied template placeholders are reported w
   const report = inspectLocalSetup(environment);
   assert.ok(report[0].missing.includes("AUTH_SECRET"));
   assert.ok(report[1].missing.includes("GEMINI_API_KEY"));
-  assert.ok(report[2].missing.includes("AUTH_GITHUB_ID"));
+  assert.ok(report.find(item => item.name.startsWith("GitHub sign-in")).missing.includes("AUTH_GITHUB_ID"));
 });
 
 test("writing defaults preserves existing file bytes and does not duplicate a completed setup", () => {

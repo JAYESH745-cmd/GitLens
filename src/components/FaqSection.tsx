@@ -11,23 +11,23 @@ interface FaqItem {
 const faqData: FaqItem[] = [
   {
     q: "Can AI truly understand complete GitHub codebases?",
-    a: "Yes. Through Agentic CAG (Context-Augmented Generation), Codyn loads full relevant files into large context windows rather than retrieving fragmented text chunks. This allows the model to preserve structural, dependency, and control-flow relationships across the entire project."
+    a: "Yes. Through Agentic CAG (Context-Augmented Generation), GitLens loads full relevant files into large context windows rather than retrieving fragmented text chunks. This allows the model to preserve structural, dependency, and control-flow relationships across the entire project."
   },
   {
     q: "How is Agentic CAG different from traditional chat-with-code tools?",
-    a: "Traditional RAG breaks files into small isolated chunks, causing the LLM to miss cross-file controllers, services, and database bindings. Codyn selects complete source files, retaining full dependency trees and architectural control flow for higher accuracy."
+    a: "Traditional RAG breaks files into small isolated chunks, causing the LLM to miss cross-file controllers, services, and database bindings. GitLens selects complete source files, retaining full dependency trees and architectural control flow for higher accuracy."
   },
   {
     q: "Can I visualize repository architecture without cloning?",
-    a: "Absolutely. Codyn automatically maps high-level system components, controller-service patterns, and generates editable Mermaid flowcharts directly from the repository URL without requiring local cloning or environment setup."
+    a: "Absolutely. GitLens automatically maps high-level system components, controller-service patterns, and generates editable Mermaid flowcharts directly from the repository URL without requiring local cloning or environment setup."
   },
   {
-    q: "Does Codyn perform security auditing and vulnerability scanning?",
-    a: "Yes. Codyn scans application code and dependency trees for security flaws, prioritizing risk signals based on real engineering context and providing severity-framed remediation steps."
+    q: "Does GitLens perform security auditing and vulnerability scanning?",
+    a: "Yes. GitLens scans application code and dependency trees for security flaws, prioritizing risk signals based on real engineering context and providing severity-framed remediation steps."
   },
   {
-    q: "Can Codyn analyze private repositories and developer profiles?",
-    a: "Yes. Codyn connects securely to GitHub to analyze private repositories with end-to-end encryption. It also offers Developer Intel to analyze contributor profiles, expertise areas, and open-source impact."
+    q: "Can GitLens analyze private repositories and developer profiles?",
+    a: "Yes. GitLens connects securely to GitHub to analyze private repositories with end-to-end encryption. It also offers Developer Intel to analyze contributor profiles, expertise areas, and open-source impact."
   }
 ];
 
@@ -46,7 +46,7 @@ export const FaqSection: React.FC = () => {
           Frequently Asked Questions
         </h2>
         <p className="mt-3 text-white/60 text-base">
-          Everything you need to know about Codyn and Agentic CAG architecture.
+          Everything you need to know about GitLens and Agentic CAG architecture.
         </p>
       </div>
 

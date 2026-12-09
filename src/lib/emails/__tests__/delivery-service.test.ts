@@ -35,7 +35,7 @@ import {
 describe("delivery-service", () => {
     beforeEach(() => {
         process.env.RESEND_API_KEY = "test_key";
-        process.env.RESEND_FROM_EMAIL = "Codyn <onboarding@example.com>";
+        process.env.RESEND_FROM_EMAIL = "GitLens <onboarding@example.com>";
         prismaMock.transactionalEmailDelivery.upsert.mockReset();
         prismaMock.transactionalEmailDelivery.findUnique.mockReset();
         prismaMock.transactionalEmailDelivery.update.mockReset();

@@ -13,7 +13,7 @@ import {
 export const metadata: Metadata = createSeoMetadata({
   title: "Repository Analysis, AI Code Review, and Security Scanning Solutions",
   description:
-    "Explore Codyn solutions for GitHub repository analysis, AI code review, and security scanning with context-aware workflows and action-ready outputs.",
+    "Explore GitLens solutions for GitHub repository analysis, AI code review, and security scanning with context-aware workflows and action-ready outputs.",
   canonical: "/solutions",
   keywords: [
     "repository analysis solutions",
@@ -24,7 +24,7 @@ export const metadata: Metadata = createSeoMetadata({
     "codyn solutions",
   ],
   ogImage: buildOgImageUrl("marketing", { variant: "solutions" }),
-  ogTitle: "Codyn Solutions for Repository Analysis and Security",
+  ogTitle: "GitLens Solutions for Repository Analysis and Security",
   ogDescription:
     "Choose the right workflow for architecture understanding, review quality, and context-aware security prioritization.",
 });
@@ -51,14 +51,14 @@ const solutionCards = [
 ];
 
 const compareLinks = [
-  { name: "Static Analysis vs Codyn", href: "/static-analysis-vs-codyn" },
-  { name: "Codyn vs SonarQube", href: "/codyn-vs-sonarqube" },
-  { name: "Codyn vs Snyk", href: "/codyn-vs-snyk" },
+  { name: "Static Analysis vs GitLens", href: "/static-analysis-vs-codyn" },
+  { name: "GitLens vs SonarQube", href: "/codyn-vs-sonarqube" },
+  { name: "GitLens vs Snyk", href: "/codyn-vs-snyk" },
 ];
 
 const faqItems = [
   {
-    question: "What is the best Codyn solution to start with?",
+    question: "What is the best GitLens solution to start with?",
     answer:
       "Most teams start with GitHub Repository Analysis to build architectural context, then branch into AI Code Review or Security Scanner depending on immediate priorities.",
   },
@@ -95,13 +95,13 @@ const breadcrumbSchema = buildBreadcrumbStructuredData([
 ]);
 
 const itemListSchema = buildItemListStructuredData({
-  name: "Codyn Solution Workflows",
+  name: "GitLens Solution Workflows",
   items: solutionCards.map((card) => ({ name: card.title, path: card.href })),
 });
 
 const faqSchema = buildFaqStructuredData(faqItems);
 const softwareSchema = buildSoftwareApplicationStructuredData({
-  name: "Codyn Solutions",
+  name: "GitLens Solutions",
   description:
     "Integrated workflows for repository analysis, AI code review, and security scanning with context-aware prioritization.",
   path: "/solutions",
@@ -133,7 +133,7 @@ export default function SolutionsPage() {
             Solutions for Repository Analysis, AI Code Review, and Security Scanning
           </h1>
           <p className="text-zinc-300 text-lg leading-relaxed max-w-4xl mb-5">
-            Codyn gives engineering teams a practical way to move from repository uncertainty to
+            GitLens gives engineering teams a practical way to move from repository uncertainty to
             informed execution. Instead of switching between disconnected tools, teams can use one
             context-aware workflow family to understand architecture, review implementation, and
             prioritize security remediation.
@@ -147,7 +147,7 @@ export default function SolutionsPage() {
         <section className="mb-12">
           <SeoVisual
             variant="hero-flow"
-            ariaLabel="Codyn solutions workflow from repository input to analysis and action"
+            ariaLabel="GitLens solutions workflow from repository input to analysis and action"
             sizeMode="wide"
             animate
             priority="high"

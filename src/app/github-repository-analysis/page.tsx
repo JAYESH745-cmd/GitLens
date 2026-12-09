@@ -12,7 +12,7 @@ import {
 export const metadata: Metadata = createSeoMetadata({
   title: "GitHub Repository Analysis",
   description:
-    "Run full-context GitHub repository analysis with Codyn to map architecture, understand implementation behavior, and prioritize repository risk.",
+    "Run full-context GitHub repository analysis with GitLens to map architecture, understand implementation behavior, and prioritize repository risk.",
   canonical: "/github-repository-analysis",
   keywords: [
     "github repository analysis",
@@ -30,7 +30,7 @@ export const metadata: Metadata = createSeoMetadata({
 
 const faqItems = [
   {
-    question: "What is GitHub repository analysis in Codyn?",
+    question: "What is GitHub repository analysis in GitLens?",
     answer:
       "It is a workflow that maps architecture, behavior paths, and risk hotspots so teams can make faster technical decisions.",
   },
@@ -69,7 +69,7 @@ const breadcrumbSchema = buildBreadcrumbStructuredData([
 
 const faqSchema = buildFaqStructuredData(faqItems);
 const softwareSchema = buildSoftwareApplicationStructuredData({
-  name: "Codyn GitHub Repository Analysis",
+  name: "GitLens GitHub Repository Analysis",
   description:
     "Repository analysis workflow for architecture understanding, behavior interpretation, and risk prioritization.",
   path: "/github-repository-analysis",
@@ -102,7 +102,7 @@ export default function GitHubRepositoryAnalysisPage() {
             GitHub Repository Analysis with Full-Context AI
           </h1>
           <p className="text-zinc-300 text-lg leading-relaxed mb-4">
-            Codyn helps teams evaluate unfamiliar repositories by mapping architecture, tracing
+            GitLens helps teams evaluate unfamiliar repositories by mapping architecture, tracing
             implementation behavior, and surfacing risk hotspots that affect delivery confidence.
           </p>
           <p className="text-zinc-400 leading-relaxed">
@@ -124,7 +124,7 @@ export default function GitHubRepositoryAnalysisPage() {
         <section className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-6 md:p-8 mb-10">
           <h2 className="text-2xl font-semibold mb-4">What this workflow delivers</h2>
           <p className="text-zinc-300 leading-relaxed mb-4">
-            Codyn does more than summarize files. It highlights how modules connect, where critical
+            GitLens does more than summarize files. It highlights how modules connect, where critical
             logic resides, and which areas deserve deeper review before engineering investment increases.
           </p>
           <h3 className="text-xl font-medium mb-2">Architecture clarity for faster onboarding</h3>

@@ -20,7 +20,7 @@ export function getGenAI(): GoogleGenerativeAI {
     const apiKey = process.env.GEMINI_API_KEY;
     if (!apiKey) {
         throw new Error(
-            "[Codyn] GEMINI_API_KEY environment variable is not set. " +
+            "[GitLens] GEMINI_API_KEY environment variable is not set. " +
             "Add it to your .env.local file or deployment environment secrets."
         );
     }

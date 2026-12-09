@@ -5,8 +5,6 @@ import { signIn, useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import Script from "next/script";
 import { ArrowRight, Check } from "lucide-react";
-import { getNebiusModelDetails } from "@/lib/nebius-models";
-import { PaidModelCatalog } from "@/components/PaidModelCatalog";
 
 type Plan = { id: string; name: string; description: string; priceInr: number; dailyQueryLimit: number | null; premiumDailyQueryLimit: number; modelIds: string[] };
 type Access = { planId: string; planName: string; expiresAt: string };
@@ -86,7 +84,7 @@ export default function PaymentPlans() {
       if (!response.ok) throw new Error(order.error || `Unable to start subscription (${response.status})`);
       if (!order.subscription_id || !order.key) throw new Error("The subscription response was incomplete.");
       const checkout = new window.Razorpay({
-        key: order.key, subscription_id: order.subscription_id, name: "Codyn",
+        key: order.key, subscription_id: order.subscription_id, name: "GitLens",
         description: `${plan.name} monthly subscription · renews automatically`,
         prefill: { email: session.user?.email }, theme: { color: "#22d3ee" },
         modal: { ondismiss: () => setBusy(null) },
@@ -140,11 +138,9 @@ export default function PaymentPlans() {
     {scheduled && <section className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-cyan-400/20 bg-cyan-950/20 p-5 text-sm"><p>Upcoming plan: {scheduled.planName}. Its first full monthly charge is due when your current paid period ends.</p><button type="button" onClick={() => void cancelRenewal(scheduled.id)} disabled={busy !== null} className="rounded-lg border border-white/20 px-3 py-2 hover:bg-white/10 disabled:opacity-50">Cancel upcoming plan</button></section>}
     <div className="grid gap-5 lg:grid-cols-2">{plans.map((plan) => <article key={plan.id} className="flex h-full flex-col rounded-3xl border border-cyan-400/25 bg-linear-to-b from-cyan-950/35 to-zinc-950 p-7">
       <div className="flex items-center justify-between gap-3"><p className="text-xs font-mono uppercase tracking-widest text-cyan-300">{plan.name}</p>{currentPlanId === plan.id && <span className="rounded-full border border-cyan-400/30 px-2 py-1 text-xs text-cyan-200">Current plan</span>}</div>
-      <p className="mt-5 text-4xl font-semibold text-white">₹{plan.priceInr}<span className="text-sm font-normal text-white/40"> / month</span></p><p className="mt-4 text-sm leading-6 text-white/60">{plan.description}</p>
-      <ul className="mt-6 space-y-3 border-t border-white/10 pt-5 text-sm text-white/75"><li className="flex gap-2"><Check size={16} className="shrink-0 text-cyan-300" />{plan.dailyQueryLimit === null ? "Unlimited total questions" : `${plan.dailyQueryLimit} total questions per UTC day`}</li><li className="flex gap-2"><Check size={16} className="shrink-0 text-cyan-300" />Up to {plan.premiumDailyQueryLimit} premium-model questions per UTC day</li><li className="flex gap-2"><Check size={16} className="shrink-0 text-cyan-300" />Gemini plus {plan.modelIds.length} premium model{plan.modelIds.length === 1 ? "" : "s"} to choose from</li></ul>
-      {plan.modelIds.length > 0 && <div className="mt-5"><h2 className="text-xs font-semibold uppercase tracking-widest text-cyan-300">Included paid models</h2><ul className="mt-3 flex flex-wrap gap-2">{plan.modelIds.map((id) => <li key={id} title={id} className="rounded-lg border border-cyan-400/20 bg-cyan-400/5 px-2.5 py-1.5 text-xs text-white/75">{getNebiusModelDetails(id).name}</li>)}</ul></div>}
+      <p className="mt-5 text-4xl font-semibold text-white">₹{plan.priceInr}<span className="text-sm font-normal text-white/40"> / month</span></p><p className="mt-4 text-sm leading-6 text-white/60">More repository analysis with GPT-powered chat.</p>
+      <ul className="mt-6 space-y-3 border-t border-white/10 pt-5 text-sm text-white/75"><li className="flex gap-2"><Check size={16} className="shrink-0 text-cyan-300" />{plan.dailyQueryLimit === null ? "Unlimited total questions" : `${plan.dailyQueryLimit} total questions per UTC day`}</li><li className="flex gap-2"><Check size={16} className="shrink-0 text-cyan-300" />Up to {plan.premiumDailyQueryLimit} GPT repository questions per UTC day</li><li className="flex gap-2"><Check size={16} className="shrink-0 text-cyan-300" />GPT-powered repository chat</li></ul>
       <div className="mt-auto pt-8"><p className="mb-3 text-xs text-zinc-400">₹{plan.priceInr} monthly after the first plan payment.</p><button type="button" onClick={() => void buy(plan)} disabled={busy !== null || sessionStatus === "loading" || !!scheduled || (!!subscription && subscription.status === "authenticated" && subscription.planId === plan.id) || (!!subscription && currentPlanId === plan.id && !subscription.cancelAtCycleEnd && ["active", "pending", "halted"].includes(subscription.status)) || (!!hasUpcoming && subscription?.planId !== plan.id)} className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-cyan-400 px-4 py-3 text-sm font-semibold text-black hover:bg-cyan-300 disabled:cursor-not-allowed disabled:opacity-60">{busy === plan.id ? "Opening checkout..." : actionLabel(plan)}<ArrowRight size={15} /></button>{currentPlanId === plan.id && canCancelCurrent && <button type="button" onClick={() => void cancelRenewal(subscription.id)} disabled={busy !== null} className="mt-3 w-full rounded-xl border border-white/20 px-4 py-3 text-sm font-medium text-zinc-200 hover:bg-white/10 disabled:opacity-50">{busy === "cancel" ? "Cancelling..." : "Cancel renewal"}</button>}{currentPlanId === plan.id && !canCancelCurrent && !scheduled && <p className="mt-3 text-center text-xs text-zinc-400">Renewal off · access ends {access ? date(access.expiresAt) : subscription?.currentEnd ? date(subscription.currentEnd) : "at period end"}</p>}</div>
     </article>)}</div>
-    <PaidModelCatalog />
   </main>;
 }

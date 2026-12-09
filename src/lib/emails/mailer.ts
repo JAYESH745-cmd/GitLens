@@ -31,7 +31,7 @@ export async function sendSubscriptionReceipt(input: {
         const { data, error } = await client.emails.send({
             from,
             to: [input.to],
-            subject: `Thanks for subscribing to Codyn ${input.planName}`,
+            subject: `Thanks for subscribing to GitLens ${input.planName}`,
             react: SubscriptionReceiptEmail(input),
             tags: [{ name: "template", value: "subscription_receipt" }],
         }, { idempotencyKey: input.idempotencyKey });
@@ -84,7 +84,7 @@ export async function sendWelcomeEmail({
             {
                 from,
                 to: [to],
-                subject: "Welcome to Codyn!",
+                subject: "Welcome to GitLens!",
                 react: WelcomeEmail({ username }),
                 tags: [
                     { name: "template", value: "welcome" },

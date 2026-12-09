@@ -18,7 +18,7 @@ export async function ensureMonthlyBillingPlan(plan: LocalPlan): Promise<string>
   const remote = await getRazorpayClient().plans.create({
     period: "monthly",
     interval: 1,
-    item: { name: `Codyn ${plan.name}`, amount, currency: "INR", description: `${plan.name} monthly subscription` },
+    item: { name: `GitLens ${plan.name}`, amount, currency: "INR", description: `${plan.name} monthly subscription` },
     notes: { codyn_plan_id: plan.id },
   });
   await prisma.plan.update({ where: { id: plan.id }, data: { razorpayPlanId: remote.id, razorpayPlanAmount: amount, razorpayKeyId: keyId } });

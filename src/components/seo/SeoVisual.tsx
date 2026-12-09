@@ -170,7 +170,7 @@ export default function SeoVisual({
           <line x1="260" y1="40" x2="260" y2="295" stroke="#27272a" />
           <line x1="510" y1="40" x2="510" y2="295" stroke="#27272a" />
           <text x="148" y="82" textAnchor="middle" fill="#e4e4e7" fontSize="16">Criteria</text>
-          <text x="385" y="82" textAnchor="middle" fill="#93c5fd" fontSize="16">Codyn</text>
+          <text x="385" y="82" textAnchor="middle" fill="#93c5fd" fontSize="16">GitLens</text>
           <text x="637" y="82" textAnchor="middle" fill="#d4d4d8" fontSize="16">Traditional Tools</text>
           <text x="145" y="145" textAnchor="middle" fill="#d4d4d8" fontSize="14">Context Depth</text>
           <text x="145" y="195" textAnchor="middle" fill="#d4d4d8" fontSize="14">Security Signal</text>

@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
     return createSeoMetadata({
         title: `Best Open Source ${capitalizedTopic} Repositories`,
-        description: `Discover and analyze the top open-source GitHub repositories for ${displayTopic}. Deep architecture and code analysis powered by Codyn.`,
+        description: `Discover and analyze the top open-source GitHub repositories for ${displayTopic}. Deep architecture and code analysis powered by GitLens.`,
         canonical: `/topics/${topic}`,
         ogImage: buildOgImageUrl("topic", {
             topic: displayTopic,
@@ -83,7 +83,7 @@ export default async function TopicPage({ params }: Props) {
                     </h1>
                     <p className="text-xl text-zinc-300 max-w-3xl">
                         A curated list of the most popular GitHub repositories tagged with <strong>{displayTopic}</strong>.
-                        Select any project to visualize its architecture and dive into the codebase using Codyn&apos;s AI engine.
+                        Select any project to visualize its architecture and dive into the codebase using GitLens&apos;s AI engine.
                     </p>
                 </header>
 

@@ -22,7 +22,7 @@ export function getSeoPageMetadata(slug: string): Metadata {
       title: page.title,
       description: page.metaDescription,
     }),
-    ogTitle: `${page.title} | Codyn`,
+    ogTitle: `${page.title} | GitLens`,
     ogDescription: page.metaDescription,
     keywords: [
       ...page.keywords,

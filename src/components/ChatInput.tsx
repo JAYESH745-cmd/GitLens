@@ -25,6 +25,7 @@ interface ChatInputProps {
     taggedFiles?: string[];
     onTaggedFilesChange?: (files: string[]) => void;
     quotaNode?: React.ReactNode;
+    planBasedProvider?: boolean;
 }
 
 export function ChatInput({
@@ -46,6 +47,7 @@ export function ChatInput({
     taggedFiles = [],
     onTaggedFilesChange,
     quotaNode,
+    planBasedProvider = false,
 }: ChatInputProps) {
     const { data: session } = useSession();
     const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -54,6 +56,7 @@ export function ChatInput({
     const [paidModels, setPaidModels] = useState<string[]>([]);
     const [activePlan, setActivePlan] = useState<{ name: string; expiresAt: string | null; premiumDailyQueryLimit: number }>({ name: "Free", expiresAt: null, premiumDailyQueryLimit: 0 });
     const sessionEmail = session?.user?.email;
+    const isSignedIn = Boolean(session?.user);
     const availablePaidModels = sessionEmail ? paidModels : [];
     const dropdownRef = useRef<HTMLDivElement>(null);
 
@@ -64,7 +67,7 @@ export function ChatInput({
     const [isDragging, setIsDragging] = useState(false);
 
     useEffect(() => {
-        if (!sessionEmail) return;
+        if (!isSignedIn) return;
         let active = true;
         fetch("/api/chat/plan").then((response) => response.ok ? response.json() : null)
             .then((data: { name?: string; expiresAt?: string | null; premiumDailyQueryLimit?: number; modelIds?: string[] } | null) => {
@@ -74,7 +77,7 @@ export function ChatInput({
             })
             .catch(() => { if (active) { setPaidModels([]); setActivePlan({ name: "Free", expiresAt: null, premiumDailyQueryLimit: 0 }); } });
         return () => { active = false; };
-    }, [sessionEmail]);
+    }, [isSignedIn]);
 
     useEffect(() => {
         const checkMobile = () => {
@@ -308,7 +311,7 @@ export function ChatInput({
                     
                     <textarea
                         ref={textareaRef}
-                        aria-label="Ask Codyn about this codebase"
+                        aria-label="Ask GitLens about this codebase"
                         value={value}
                         onChange={(e) => handleChange(e.target.value)}
                         onKeyDown={handleKeyDown}
@@ -359,7 +362,7 @@ export function ChatInput({
                                 <span className="uppercase tracking-wider hidden xs:inline">Cross-Repo</span>
                             </button>
                         )}
-                        <div className="relative">
+                        {planBasedProvider ? <span className="rounded-xl border border-white/5 bg-zinc-800/50 px-3 py-2 text-[10px] font-bold uppercase text-zinc-400">{activePlan.expiresAt ? "GPT · Premium" : "Gemini · Free"}</span> : <div className="relative">
                             <button
                                 type="button"
                                 onClick={() => !disabled && setShowModelDropdown(!showModelDropdown)}
@@ -437,7 +440,7 @@ export function ChatInput({
                                     </motion.div>
                                 )}
                             </AnimatePresence>
-                        </div>
+                        </div>}
                     </div>
 
                     <button

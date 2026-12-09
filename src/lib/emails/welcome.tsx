@@ -23,7 +23,7 @@ export const WelcomeEmail = ({
     username,
     baseUrl = getCanonicalSiteUrl(),
 }: WelcomeEmailProps) => {
-    const previewText = `Welcome to Codyn, ${username}!`;
+    const previewText = `Welcome to GitLens, ${username}!`;
 
     return (
         <Html>
@@ -33,7 +33,7 @@ export const WelcomeEmail = ({
                 <Body className="bg-black my-auto mx-auto font-sans text-white">
                     <Container className="border border-solid border-[#3f3f46] rounded-xl my-[40px] mx-auto p-[20px] max-w-[465px] bg-[#18181b]">
                         <Heading className="text-white text-[24px] font-normal text-center p-0 my-[30px] mx-0 font-bold">
-                            Welcome to <strong>Codyn</strong>!
+                            Welcome to <strong>GitLens</strong>!
                         </Heading>
                         <Text className="text-[#a1a1aa] text-[14px] leading-[24px]">
                             Hello {username},
@@ -63,7 +63,7 @@ export const WelcomeEmail = ({
                         </Section>
                         <Hr className="border border-solid border-[#3f3f46] my-[26px] mx-0 w-full" />
                         <Text className="text-[#52525b] text-[12px] leading-[24px]">
-                            This email was sent to you because you recently signed up for Codyn. If you didn&apos;t request this, please ignore this email.
+                            This email was sent to you because you recently signed up for GitLens. If you didn&apos;t request this, please ignore this email.
                         </Text>
                     </Container>
                 </Body>

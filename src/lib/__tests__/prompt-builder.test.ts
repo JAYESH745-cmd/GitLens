@@ -33,10 +33,10 @@ describe("buildCodynPrompt", () => {
     it("includes conversation history when provided", () => {
         const result = buildCodynPrompt({
             ...baseParams,
-            historyText: "User: Hello\n\nCodyn: Hi there",
+            historyText: "User: Hello\n\nGitLens: Hi there",
         });
         expect(result).toContain("User: Hello");
-        expect(result).toContain("Codyn: Hi there");
+        expect(result).toContain("GitLens: Hi there");
     });
 
     it("returns a non-empty string", () => {
@@ -45,9 +45,9 @@ describe("buildCodynPrompt", () => {
         expect(result.length).toBeGreaterThan(100);
     });
 
-    it("includes Codyn persona instructions", () => {
+    it("includes GitLens persona instructions", () => {
         const result = buildCodynPrompt(baseParams);
-        expect(result).toContain("Codyn");
+        expect(result).toContain("GitLens");
     });
 
     it("enforces repository-topic scope in repo chat", () => {
@@ -266,7 +266,7 @@ describe("buildCodynVisualPrompt", () => {
             question: "Create a flowchart for build pipeline",
         });
 
-        expect(prompt).toContain("You are Codyn Visual Composer.");
+        expect(prompt).toContain("You are GitLens Visual Composer.");
         expect(prompt).toContain("OUTPUT CONTRACT:");
         expect(prompt).toContain("Owner: octocat");
         expect(prompt).toContain("Repo: myproject");
@@ -279,7 +279,7 @@ describe("buildCodynVisualPrompt", () => {
             question: "Create a PlantUML system design diagram",
         });
 
-        expect(prompt).toContain("Codyn System Design Composer");
+        expect(prompt).toContain("GitLens System Design Composer");
         expect(prompt).toContain("@startuml");
         expect(prompt).toContain("@enduml");
         expect(prompt).toContain("Do not use !include");
@@ -303,7 +303,7 @@ describe("formatHistoryText", () => {
         const result = formatHistoryText([
             { role: "model", content: "Hi back!" },
         ]);
-        expect(result).toContain("Codyn: Hi back!");
+        expect(result).toContain("GitLens: Hi back!");
     });
 
     it("formats multi-turn conversation with separator", () => {
@@ -313,7 +313,7 @@ describe("formatHistoryText", () => {
             { role: "user", content: "Q2" },
         ]);
         expect(result).toContain("User: Q1");
-        expect(result).toContain("Codyn: A1");
+        expect(result).toContain("GitLens: A1");
         expect(result).toContain("User: Q2");
     });
 
@@ -323,6 +323,6 @@ describe("formatHistoryText", () => {
             { role: "model", content: "y" },
         ]);
         expect(result).toMatch(/User:/);
-        expect(result).toMatch(/Codyn:/);
+        expect(result).toMatch(/GitLens:/);
     });
 });

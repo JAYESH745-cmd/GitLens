@@ -15,7 +15,7 @@ interface Testimonial {
 
 const testimonialsData: Testimonial[] = [
   {
-    quote: "Codyn gave our engineering team four hours of their week back. Understanding complex legacy codebases without manual AST parsing or local clones feels effortless.",
+    quote: "GitLens gave our engineering team four hours of their week back. Understanding complex legacy codebases without manual AST parsing or local clones feels effortless.",
     author: "Parker Wilf",
     handle: "@pwilf_dev",
     role: "Lead Systems Engineer",
@@ -60,7 +60,7 @@ const testimonialsData: Testimonial[] = [
     badge: "Platform Lead"
   },
   {
-    quote: "Querying full file contexts without token truncation means zero hallucinated import paths. Codyn is now an essential part of our core developer workflow.",
+    quote: "Querying full file contexts without token truncation means zero hallucinated import paths. GitLens is now an essential part of our core developer workflow.",
     author: "Sophia Martinez",
     handle: "@smartinez_ui",
     role: "Principal Frontend Architect",
@@ -77,10 +77,10 @@ export const Testimonials: React.FC = () => {
       <div className="text-center max-w-2xl mx-auto mb-16">
         <SectionEyebrow label="Testimonials" tag="Developer Feedback" />
         <h2 className="mt-4 text-3xl md:text-5xl font-semibold tracking-tight text-white leading-tight">
-          Engineers rely on Codyn every day.
+          Engineers rely on GitLens every day.
         </h2>
         <p className="mt-4 text-white/60 text-base leading-relaxed">
-          Real feedback from software architects, infrastructure engineers, and security leads using Codyn to master codebases.
+          Real feedback from software architects, infrastructure engineers, and security leads using GitLens to master codebases.
         </p>
       </div>
 

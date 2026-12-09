@@ -43,7 +43,7 @@ export const DependencyIntelligenceSection: React.FC = () => {
             </h2>
 
             <p className="mt-5 max-w-xl text-sm leading-relaxed text-white/60 md:text-[0.96rem]">
-              Codyn doesn’t stop at “what libraries are installed.” It identifies version drift, compatibility risks,
+              GitLens doesn’t stop at “what libraries are installed.” It identifies version drift, compatibility risks,
               upgrade impact, and the code paths that could break when a dependency changes.
             </p>
 
@@ -72,7 +72,7 @@ export const DependencyIntelligenceSection: React.FC = () => {
                 </div>
                 <div className="space-y-2 text-white/80">
                   <div className="rounded-md border border-white/10 bg-white/3 px-2.5 py-2">
-                    Codyn flags version drift, framework compatibility gaps, and deprecated APIs before they become migration blockers.
+                    GitLens flags version drift, framework compatibility gaps, and deprecated APIs before they become migration blockers.
                   </div>
                   <div className="rounded-md border border-white/10 bg-white/3 px-2.5 py-2">
                     It traces the dependency chain across runtime packages, shared services, and framework boundaries to show what will break first.

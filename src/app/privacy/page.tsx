@@ -3,11 +3,11 @@ import { buildOgImageUrl, createSeoMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = createSeoMetadata({
   title: "Privacy Policy",
-  description: "How Codyn handles account data, usage analytics, authentication, and scan-related information.",
+  description: "How GitLens handles account data, usage analytics, authentication, and scan-related information.",
   canonical: "/privacy",
   ogImage: buildOgImageUrl("marketing", { variant: "privacy" }),
   ogTitle: "Privacy Policy",
-  ogDescription: "How Codyn handles account data, usage analytics, authentication, and scan-related information.",
+  ogDescription: "How GitLens handles account data, usage analytics, authentication, and scan-related information.",
 });
 
 export default function PrivacyPage() {
@@ -16,13 +16,13 @@ export default function PrivacyPage() {
       <div className="mx-auto max-w-4xl">
         <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">Privacy Policy</h1>
         <p className="text-zinc-300 leading-relaxed mb-4">
-          Codyn respects your privacy. We only collect data required to operate the product and improve reliability.
+          GitLens respects your privacy. We only collect data required to operate the product and improve reliability.
         </p>
         <p className="text-zinc-400 leading-relaxed mb-4">
           Usage analytics, authentication details, and account-related metadata may be processed to provide features and support.
         </p>
         <p className="text-zinc-400 leading-relaxed">
-          For data-related requests, contact us at <a href="mailto:devaanshdubey@gmail.com" className="text-blue-300 hover:text-blue-200">devaanshdubey@gmail.com</a>.
+          For data-related requests, contact the site administrator.
         </p>
       </div>
     </main>

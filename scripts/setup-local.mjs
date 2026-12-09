@@ -46,12 +46,19 @@ export function inspectLocalSetup(environment) {
   }
   return [
     { name: "Local app defaults", missing: local, required: true },
-    { name: "Public repository AI chat and AI analysis", missing: missing(["GEMINI_API_KEY"]), required: true },
+    { name: "Free repository AI chat (Gemini)", missing: missing(["GEMINI_API_KEY"]), required: true },
+    { name: "Premium repository AI chat (GPT)", missing: missing(["OPENAI_API_KEY"]), required: false },
     { name: "GitHub sign-in and saved dashboard history", missing: missing(["AUTH_GITHUB_ID", "AUTH_GITHUB_SECRET", "DATABASE_URL"]), required: false },
+    { name: "Admin access (your GitHub username)", missing: missing(["ADMIN_GITHUB_USERNAME"]), required: false },
     { name: "Database migrations (direct PostgreSQL connection)", missing: missing(["DIRECT_URL"]), required: false },
-    { name: "Higher public GitHub API limits", missing: missing(["GITHUB_TOKEN"]), required: false },
+    { name: "GitHub code search and higher API limits", missing: missing(["GITHUB_TOKEN"]), required: false },
+    { name: "Profile chat, diagrams and security AI", missing: missing(["GEMINI_API_KEY"]), required: false },
+    { name: "Premium profile model integration", missing: missing(["NEBIUS_API_KEY"]), required: false },
     { name: "Shared cache and rate limits", missing: missing(["UPSTASH_REDIS_REST_URL", "UPSTASH_REDIS_REST_TOKEN"]), required: false },
     { name: "Blob storage", missing: missing(["BLOB_READ_WRITE_TOKEN"]), required: false },
+    { name: "Paid subscriptions (Razorpay)", missing: missing(["RAZORPAY_KEY_ID", "RAZORPAY_KEY_SECRET", "RAZORPAY_WEBHOOK_SECRET"]), required: false },
+    { name: "Transactional email (Resend)", missing: missing(["RESEND_API_KEY", "RESEND_FROM_EMAIL", "RESEND_WEBHOOK_SECRET"]), required: false },
+    { name: "Scheduled maintenance and indexing", missing: missing(["CRON_SECRET", "EMAIL_RETRY_JOB_SECRET", "REPOSITORY_INDEX_JOB_SECRET"]), required: false },
   ];
 }
 
@@ -67,7 +74,7 @@ export function runLocalSetup({ projectDir = process.cwd(), check = false, log =
   const names = Object.keys(additions);
   if (!check) appendLocalDefaults(resolve(projectDir, ".env.local"), additions);
   const environment = check ? combinedEnv : { ...combinedEnv, ...additions };
-  log(check ? "Codyn local configuration check (read-only)" : "Codyn local configuration");
+  log(check ? "GitLens local configuration check (read-only)" : "GitLens local configuration");
   if (names.length > 0) log(`${check ? "Missing local defaults" : "Added to .env.local"}: ${names.join(", ")}`);
   else log("Existing local defaults preserved.");
 

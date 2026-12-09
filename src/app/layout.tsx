@@ -15,11 +15,11 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: 'Codyn — Chat With Your Codebase',
+  title: 'GitLens — Chat With Your Codebase',
   description: 'Explore public GitHub repositories with source-grounded AI, architecture context, and bounded security triage.',
   metadataBase: new URL(/^https?:\/\//.test(process.env.NEXT_PUBLIC_APP_URL || process.env.APP_URL || '') ? (process.env.NEXT_PUBLIC_APP_URL || process.env.APP_URL)! : 'http://localhost:3000'),
-  openGraph: { title: 'Codyn — Talk with your codebase.', description: 'Repository intelligence, reimagined.', images: [{ url: '/og.png', width: 1729, height: 910, alt: 'Codyn — Talk with your codebase.' }] },
-  twitter: { card: 'summary_large_image', title: 'Codyn — Talk with your codebase.', description: 'Repository intelligence, reimagined.', images: ['/og.png'] },
+  openGraph: { title: 'GitLens — Talk with your codebase.', description: 'Repository intelligence, reimagined.', images: [{ url: '/og.png', width: 1728, height: 910, alt: 'GitLens — Talk with your codebase.' }] },
+  twitter: { card: 'summary_large_image', title: 'GitLens — Talk with your codebase.', description: 'Repository intelligence, reimagined.', images: ['/og.png'] },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

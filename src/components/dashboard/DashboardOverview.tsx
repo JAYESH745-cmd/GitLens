@@ -33,7 +33,7 @@ export function DashboardOverview() {
               <span className="grid h-12 w-12 place-items-center rounded-2xl border border-[#00d2ff]/25 bg-[#00d2ff]/10 text-[#00d2ff]"><Sparkles className="h-5 w-5" /></span>
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#00d2ff]">Intelligence workspace</p>
-                <h1 className="mt-1 text-2xl font-semibold sm:text-3xl">Welcome back to Codyn</h1>
+                <h1 className="mt-1 text-2xl font-semibold sm:text-3xl">Welcome back to GitLens</h1>
               </div>
             </div>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-white/45">

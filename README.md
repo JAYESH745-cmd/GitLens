@@ -1,4 +1,6 @@
-# Codyn — Full-Context GitHub Repository Intelligence & Security Platform
+# GitLens — GitHub Repository Intelligence & Security Platform
+
+Repository chat includes **Summarize repository** and **Find similar repositories** actions. Similarity search checks a limited set of public GitHub search candidates and reports identical file hashes; it cannot find every copy or establish ownership. Repository chat uses Gemini for free users and OpenAI GPT for users with an active paid plan. Set `GEMINI_API_KEY` and, when ready to enable premium chat, `OPENAI_API_KEY` on the server. `GEMINI_CHAT_MODEL` and `OPENAI_CHAT_MODEL` can override the default models.
 
 <div align="center">
 
@@ -16,7 +18,7 @@
 
 **Full-context GitHub repository intelligence, interactive architecture exploration, AST code analysis, multi-engine security auditing, and developer profile reasoning — without cloning repositories locally.**
 
-[Explore Codyn](#product-surface) • [How It Works](#step-by-step-process-breakdown) • [Algorithms](#deep-dive-algorithms-and-mathematical-models) • [Features Built](#features-built-everything-we-have-done) • [Testing Suite](#testing-suite--validation) • [Roadmap](#future-scope--roadmap) • [Getting Started](#local-setup--getting-started)
+[Explore GitLens](#product-surface) • [How It Works](#step-by-step-process-breakdown) • [Algorithms](#deep-dive-algorithms-and-mathematical-models) • [Features Built](#features-built-everything-we-have-done) • [Testing Suite](#testing-suite--validation) • [Roadmap](#future-scope--roadmap) • [Getting Started](#local-setup--getting-started)
 
 </div>
 
@@ -50,9 +52,9 @@
 
 ## Executive Summary
 
-**Codyn** is an enterprise-grade repository intelligence and security workspace built for developers, engineering managers, and security auditors. Traditional code analysis tools either require downloading gigabytes of source code to run local static analyzers or provide shallow, context-blind LLM wrappers with high hallucination rates.
+**GitLens** is an enterprise-grade repository intelligence and security workspace built for developers, engineering managers, and security auditors. Traditional code analysis tools either require downloading gigabytes of source code to run local static analyzers or provide shallow, context-blind LLM wrappers with high hallucination rates.
 
-Codyn solves this through a **Zero-Clone, AST-Grounded Architecture**:
+GitLens solves this through a **Zero-Clone, AST-Grounded Architecture**:
 1. **Zero Local Clones**: Interacts directly with GitHub Git trees and blob storage via Octokit REST and GraphQL APIs.
 2. **Deterministic Code Graph**: Parses JavaScript/TypeScript source code into Abstract Syntax Trees (AST) using Babel to extract symbols (functions, classes, interfaces, types) and resolves direct module imports/exports.
 3. **Graph-Enriched Grounded AI**: Passes real dependency neighbors, callers, callees, and symbol ranges into Google Gemini (Flash & Thinking models) under strict token budgets.
@@ -60,7 +62,7 @@ Codyn solves this through a **Zero-Clone, AST-Grounded Architecture**:
 5. **Verified Remediation**: Validates proposed code fixes against regression suites and targeted rescans before marking vulnerabilities resolved.
 6. **Graceful Degradation**: Functions completely in public exploration mode with zero local infrastructure, while scaling dynamically to PostgreSQL and Upstash Redis for persistent authenticated workspaces.
 
-The platform foundation incorporates MIT-licensed RepoMind source, refactored into Next.js 16 App Router, React 19, and Tailwind CSS 4 with Codyn's high-contrast technical visual identity (`#0c0c0c` background, `#00d2ff` accent, and `#1769d2` supporting blue).
+The platform foundation incorporates MIT-licensed RepoMind source, refactored into Next.js 16 App Router, React 19, and Tailwind CSS 4 with GitLens's high-contrast technical visual identity (`#0c0c0c` background, `#00d2ff` accent, and `#1769d2` supporting blue).
 
 ---
 
@@ -102,7 +104,7 @@ The platform foundation incorporates MIT-licensed RepoMind source, refactored in
 
 ## Step-by-Step Process Breakdown
 
-Here is the exact lifecycle of a repository being analyzed in Codyn:
+Here is the exact lifecycle of a repository being analyzed in GitLens:
 
 ```
 [ User Input ]
@@ -171,7 +173,7 @@ Here is the exact lifecycle of a repository being analyzed in Codyn:
 - Findings are triaged into `AUTO_VERIFIED_TRUE`, `AUTO_REJECTED_FALSE`, or `INCONCLUSIVE_HIDDEN`.
 
 ### Step 9: Fix Verification & Regression Rescan
-- When a fix is submitted, Codyn initiates a `FixVerificationRun`.
+- When a fix is submitted, GitLens initiates a `FixVerificationRun`.
 - It executes a targeted rescan of the modified files and verifies that regression tests pass.
 - If verified clean, the vulnerability lifecycle state moves to `CLOSED` with an audit trail.
 
@@ -186,7 +188,7 @@ Here is the exact lifecycle of a repository being analyzed in Codyn:
 ### 1. AST Symbol & Declaration Extraction Algorithm
 **Location:** [`src/lib/repository-symbols.ts`](file:///d:/project/aura/src/lib/repository-symbols.ts)
 
-Codyn parses JavaScript and TypeScript source files into a Concrete/Abstract Syntax Tree without executing code, utilizing `@babel/parser` and `@babel/traverse`.
+GitLens parses JavaScript and TypeScript source files into a Concrete/Abstract Syntax Tree without executing code, utilizing `@babel/parser` and `@babel/traverse`.
 
 ```typescript
 function parseRepositorySource(path: string, source: string): ParsedRepositoryFile
@@ -247,7 +249,7 @@ function cycles(edges: RepositoryDependencyEdge[]): string[][]
 ### 4. Transitive Change Impact & Blast-Radius BFS Analysis
 **Location:** [`src/lib/change-impact.ts`](file:///d:/project/aura/src/lib/change-impact.ts)
 
-When a developer changes a file, Codyn computes the upstream blast radius: which files, services, and tests are affected directly and transitively.
+When a developer changes a file, GitLens computes the upstream blast radius: which files, services, and tests are affected directly and transitively.
 
 - **Mathematical Model:**
   Given directed dependency graph $G = (V, E)$, construct reverse dependency graph $G^R = (V, E^R)$ where:
@@ -364,7 +366,7 @@ Eliminates the standard $40\%\text{--}60\%$ false-positive rate common to naive 
 ### 9. Self-Healing Mermaid Diagram Syntax Repair Loop
 **Location:** [`src/lib/mermaid-router.ts`](file:///d:/project/aura/src/lib/mermaid-router.ts) & [`src/app/api/fix-mermaid/route.ts`](file:///d:/project/aura/src/app/api/fix-mermaid/route.ts)
 
-Mermaid.js frequently breaks when models generate special characters or illegal arrow syntax. Codyn embeds an automated recovery loop:
+Mermaid.js frequently breaks when models generate special characters or illegal arrow syntax. GitLens embeds an automated recovery loop:
 1. Client attempts `mermaid.render(id, code)`.
 2. Upon syntax error exception, client posts `{ code, error: error.message }` to `/api/fix-mermaid`.
 3. Gemini processes the syntax error with instructions to strip illegal characters, quote node names containing parentheses, and enforce valid edge syntax (`-->`, `-.->`, `==>`).
@@ -447,7 +449,7 @@ Generates tamper-proof, public share links without exposing internal scan databa
 
 ## Testing Suite & Validation
 
-Codyn maintains an exhaustive test suite covering all services, algorithms, and UI flows.
+GitLens maintains an exhaustive test suite covering all services, algorithms, and UI flows.
 
 ```bash
 # Run the full test suite (92 test files, 550+ tests)
@@ -513,7 +515,7 @@ Based on the [Product Roadmap (`docs/PRODUCT_TODO.md`)](./docs/PRODUCT_TODO.md),
 - [ ] Webhook-driven invalidation of Upstash Redis caches.
 
 ### Milestone 5: IDE Integrations (VS Code & JetBrains)
-- [ ] Launch Codyn VS Code and JetBrains extensions to surface blast radius and architecture rules directly within developer editors.
+- [ ] Launch GitLens VS Code and JetBrains extensions to surface blast radius and architecture rules directly within developer editors.
 - [ ] Inline code lens showing callers, tests, and security status.
 
 ### Milestone 6: Enterprise Collaboration & Workspaces
@@ -541,7 +543,7 @@ npm install
 ```
 
 ### 2. Run Local Setup Assistant
-Codyn includes an automated setup assistant that preserves existing environment files and generates a cryptographically secure `AUTH_SECRET`:
+GitLens includes an automated setup assistant that preserves existing environment files and generates a cryptographically secure `AUTH_SECRET`:
 ```bash
 npm run setup:local
 ```
@@ -551,7 +553,7 @@ npm run setup:local -- --check
 ```
 
 ### 3. Generate Database Client
-Codyn uses a CLI fallback URL so you can generate the Prisma client even without a running database:
+GitLens uses a CLI fallback URL so you can generate the Prisma client even without a running database:
 ```bash
 npm run prisma:generate
 ```
@@ -608,7 +610,7 @@ BLOB_READ_WRITE_TOKEN=vercel_blob_...
 # 5. TRANSACTIONAL EMAIL (Optional)
 # ==========================================
 RESEND_API_KEY=re_...
-RESEND_FROM_EMAIL=Codyn <security@codyn.dev>
+RESEND_FROM_EMAIL=GitLens <your-address@your-domain.example>
 RESEND_WEBHOOK_SECRET=whsec_...
 
 # ==========================================
@@ -627,9 +629,9 @@ CRON_SECRET=...
 
 ### Razorpay checkout setup
 
-New purchases use monthly auto-renewing subscriptions. Run `npm run prisma:deploy` before accepting new purchases. Configure `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, and `RAZORPAY_WEBHOOK_SECRET` in Vercel Production using values from the same Razorpay mode. Keep the API secret and webhook secret server-side. On the Razorpay webhook at `https://www.codyn.app/api/razorpay/webhook`, enable `subscription.authenticated`, `subscription.activated`, `subscription.charged`, `subscription.pending`, `subscription.halted`, `subscription.cancelled`, and `subscription.completed` in addition to the existing `payment.captured` event. A captured subscription charge grants access for the provider's current billing period; a signed checkout authorization alone does not grant access. Plan changes take effect at the next renewal after the customer authorizes the replacement subscription. The customer can cancel renewal or a scheduled change on `/dashboard/plans`.
+New purchases use monthly auto-renewing subscriptions. Run `npm run prisma:deploy` before accepting new purchases. Configure `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, and `RAZORPAY_WEBHOOK_SECRET` in Vercel Production using values from the same Razorpay mode. Keep the API secret and webhook secret server-side. On the Razorpay webhook at `https://your-domain.example/api/razorpay/webhook`, enable `subscription.authenticated`, `subscription.activated`, `subscription.charged`, `subscription.pending`, `subscription.halted`, `subscription.cancelled`, and `subscription.completed` in addition to the existing `payment.captured` event. A captured subscription charge grants access for the provider's current billing period; a signed checkout authorization alone does not grant access. Plan changes take effect at the next renewal after the customer authorizes the replacement subscription. The customer can cancel renewal or a scheduled change on `/dashboard/plans`.
 
-Razorpay customer notifications remain enabled for recurring-payment notices. Codyn also sends a branded receipt after each captured charge using `RESEND_API_KEY` and a verified `RESEND_FROM_EMAIL`. Set a random `CRON_SECRET` in Vercel Production; the daily Vercel cron at `/api/internal/email/retry` retries unsent receipts and other transactional emails. Test the first subscription payment and one renewal in Razorpay test mode, including a failed payment and cancellation, before switching to live mode. Model-level admin usage starts accumulating only after this migration.
+Razorpay customer notifications remain enabled for recurring-payment notices. GitLens also sends a branded receipt after each captured charge using `RESEND_API_KEY` and a verified `RESEND_FROM_EMAIL`. Set a random `CRON_SECRET` in Vercel Production; the daily Vercel cron at `/api/internal/email/retry` retries unsent receipts and other transactional emails. Test the first subscription payment and one renewal in Razorpay test mode, including a failed payment and cancellation, before switching to live mode. Model-level admin usage starts accumulating only after this migration.
 
 The previous one-time order routes remain available to reconcile payments started before this subscription release.
 
@@ -637,7 +639,7 @@ The previous one-time order routes remain available to reconcile payments starte
 
 Run `npm run prisma:deploy`, then open `/admin/plans` with the configured admin GitHub account. The migrations create Standard (₹99, 50 total questions/day, including up to 20 premium-model questions) and Max (₹499, 100 total questions/day, including up to 50 premium-model questions). Edit plan descriptions, prices, overall limits, and Nebius model IDs in the admin screen. A blank overall limit means unlimited total questions, but the plan-specific premium question cap remains. Grant access using the email or GitHub username of a user who has already signed in; each grant lasts 30 days from activation and can be revoked there. Re-granting or changing a customer's plan restarts their 30-day access period. Pricing reads the live plan definitions. Free signed-in accounts receive 10 questions per UTC day. The model selector permits only the Nebius IDs on an active plan. Nebius chat requests cap their output at 2,048 tokens and input at 120,000 characters.
 
-Set `NEBIUS_API_KEY` only in the server environment (`.env.local` locally and deployment secrets in production). Do not use a `NEXT_PUBLIC_` prefix. The admin page reads the live public Nebius catalog; inference uses the server key. A Codyn question may make multiple Gemini requests for file selection or tool use, so the Codyn daily count is separate from Google AI Studio's project-level API limits.
+Set `NEBIUS_API_KEY` only in the server environment (`.env.local` locally and deployment secrets in production). Do not use a `NEXT_PUBLIC_` prefix. The admin page reads the live public Nebius catalog; inference uses the server key. A GitLens question may make multiple Gemini requests for file selection or tool use, so the GitLens daily count is separate from Google AI Studio's project-level API limits.
 
 ---
 
@@ -666,7 +668,7 @@ Set `NEBIUS_API_KEY` only in the server environment (`.env.local` locally and de
 
 - **License:** Distributed under the [MIT License](./LICENSE).
 - **Attribution:** The application incorporates foundation concepts and source from the MIT-licensed RepoMind project. All upstream copyrights, notices, and permissions are preserved in [LICENSE](./LICENSE) and [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md).
-- **Visual Identity:** Adapted to Codyn's high-contrast technical brand (`#0c0c0c` dark canvas, `#00d2ff` cyber cyan, `#1769d2` deep blue).
+- **Visual Identity:** Adapted to GitLens's high-contrast technical brand (`#0c0c0c` dark canvas, `#00d2ff` cyber cyan, `#1769d2` deep blue).
 
 ---
 

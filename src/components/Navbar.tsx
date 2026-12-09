@@ -37,7 +37,7 @@ export const Navbar: React.FC = () => {
           <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#00d2ff]/20 to-white/5 border border-[#00d2ff]/30 flex items-center justify-center p-1.5 shadow-[0_0_15px_rgba(0,210,255,0.2)]">
             <LogoMark className="w-full h-full text-white group-hover:text-[#00d2ff] transition-colors" />
           </div>
-          <span className="text-xl font-bold tracking-tight text-white font-sans">Codyn</span>
+          <span className="text-xl font-bold tracking-tight text-white font-sans">GitLens</span>
         </a>
 
         {/* Center: Desktop links */}

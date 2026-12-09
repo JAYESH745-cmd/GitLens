@@ -49,7 +49,7 @@ function SharedLinkFailureState({ reason }: { reason: SharedLinkFailureReason })
                 <h1 className="text-2xl font-semibold">{content.title}</h1>
                 <p className="text-zinc-400">{content.body}</p>
                 <p className="text-sm text-zinc-500">
-                    Codyn uses signed, expiring report URLs to protect sensitive scan details.
+                    GitLens uses signed, expiring report URLs to protect sensitive scan details.
                 </p>
                 <Link
                     href="/"

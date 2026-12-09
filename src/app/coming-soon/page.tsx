@@ -21,8 +21,8 @@ export async function generateMetadata({
   const title = label === "This feature" ? "Coming Soon" : `${label} Coming Soon`;
   const description = truncateMetaText(
     label === "This feature"
-      ? "This Codyn page is under active development and will be available soon."
-      : `${label} is on the roadmap. Codyn is actively building this experience.`,
+      ? "This GitLens page is under active development and will be available soon."
+      : `${label} is on the roadmap. GitLens is actively building this experience.`,
     180,
   );
 

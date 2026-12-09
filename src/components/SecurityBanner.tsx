@@ -12,16 +12,16 @@ export default function SecurityBanner() {
                             <ShieldCheck className="w-8 h-8 text-green-500" />
                         </div>
                         <div>
-                            <h3 className="text-xl md:text-2xl font-bold text-white mb-2">Zero Data Retention. Period.</h3>
+                            <h3 className="text-xl md:text-2xl font-bold text-white mb-2">Understand how your data is used.</h3>
                             <p className="text-zinc-400 text-sm leading-relaxed max-w-lg">
-                                Your codebase is your intellectual property. Our models do not train on your private code. Scan findings are stored securely for your history, while code analysis remains private.
+                                Repository chat sends selected source files to the configured AI provider. Review your provider settings and data policies before analyzing private code.
                             </p>
                         </div>
                     </div>
 
                     <div className="shrink-0 bg-black/40 border border-zinc-800 rounded-xl px-5 py-3 flex items-center justify-center gap-2 relative z-10 m-auto md:m-0 w-full md:w-auto">
                         <Lock className="w-4 h-4 text-zinc-500" />
-                        <span className="text-sm font-semibold text-zinc-300">SOC2 Ready</span>
+                        <span className="text-sm font-semibold text-zinc-300">Provider-aware analysis</span>
                     </div>
                 </div>
             </div>

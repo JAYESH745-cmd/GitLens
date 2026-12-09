@@ -372,7 +372,7 @@ export async function clearProfileConversation(username: string, useCloudStorage
 }
 
 /**
- * Calculate total storage size used by Codyn
+ * Calculate total storage size used by GitLens
  */
 export function getStorageSize(): number {
     let total = 0;

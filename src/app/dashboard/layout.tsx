@@ -9,7 +9,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { LogoMark } from "@/components/LogoMark";
-import { DEFAULT_ADMIN_GITHUB_USERNAME } from "@/lib/admin-auth";
 import SubscriptionCard from "@/components/dashboard/SubscriptionCard";
 
 const menuItems = [
@@ -22,11 +21,11 @@ const menuItems = [
 
 function Brand({ compact = false }: { compact?: boolean }) {
     return (
-        <Link href="/" aria-label="Codyn home" className="inline-flex items-center gap-3 group shrink-0">
+        <Link href="/" aria-label="GitLens home" className="inline-flex items-center gap-3 group shrink-0">
             <span className="codyn-brand-mark flex h-9 w-9 items-center justify-center rounded-xl p-1.5">
                 <LogoMark className="h-full w-full text-white group-hover:text-[#00d2ff] transition-colors" />
             </span>
-            {!compact && <span className="text-xl font-bold tracking-tight">Codyn</span>}
+            {!compact && <span className="text-xl font-bold tracking-tight">GitLens</span>}
         </Link>
     );
 }
@@ -67,8 +66,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     const mobilePanel = useRef<HTMLElement>(null);
     const mobileTrigger = useRef<HTMLButtonElement>(null);
     const sessionUserId = (session?.user as { id?: string } | undefined)?.id;
-    const sessionUsername = (session?.user as { username?: string } | undefined)?.username;
-    const isAdmin = sessionUsername?.trim().toLowerCase() === DEFAULT_ADMIN_GITHUB_USERNAME.toLowerCase();
+    const isAdmin = Boolean((session?.user as { isAdmin?: boolean } | undefined)?.isAdmin);
     const hasInvalidSession = status !== "loading" && Boolean(session?.user) && !sessionUserId;
 
     useEffect(() => {

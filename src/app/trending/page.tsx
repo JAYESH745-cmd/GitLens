@@ -6,7 +6,7 @@ import { buildOgImageUrl, createSeoMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = createSeoMetadata({
   title: "Trending Repositories",
-  description: "Explore this week's most trending GitHub repositories. Analyze them instantly with Codyn's AI-driven intelligence.",
+  description: "Explore this week's most trending GitHub repositories. Analyze them instantly with GitLens's AI-driven intelligence.",
   canonical: '/trending',
   keywords: ["trending github repos", "popular repositories", "github trends", "trending code", "repo analysis"],
   ogImage: buildOgImageUrl("marketing", { variant: "trending" }),

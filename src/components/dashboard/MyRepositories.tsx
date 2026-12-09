@@ -53,7 +53,7 @@ export function MyRepositories() {
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#00d2ff]">GitHub workspace</p>
           <h1 className="mt-2 text-3xl font-semibold">My repositories</h1>
-          <p className="mt-2 text-sm text-white/45">Browse any public GitHub profile and open a repository directly in Codyn.</p>
+          <p className="mt-2 text-sm text-white/45">Browse any public GitHub profile and open a repository directly in GitLens.</p>
         </div>
         <form onSubmit={switchUser} className="flex gap-2">
           <label className="flex min-h-11 items-center gap-2 rounded-xl border border-white/10 bg-black/35 px-3 focus-within:border-[#00d2ff]/40">

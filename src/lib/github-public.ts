@@ -18,7 +18,7 @@ export class GitHubError extends Error {
 async function githubFetch<T>(path: string, cache: 'revalidate' | 'none' = 'revalidate'): Promise<T> {
   const token = process.env.GITHUB_TOKEN;
   const response = await fetch(`https://api.github.com${path}`, {
-    headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'Codyn', 'X-GitHub-Api-Version': '2022-11-28', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+    headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'GitLens', 'X-GitHub-Api-Version': '2022-11-28', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
     ...(cache === 'none' ? { cache: 'no-store' as const } : { next: { revalidate: 300 } }), signal: AbortSignal.timeout(15000), redirect: 'follow',
   });
   if (!response.ok) {

@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { ExternalLink, Github, Mail, Settings, ShieldCheck, User } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { DEFAULT_ADMIN_GITHUB_USERNAME } from "@/lib/admin-auth";
+import { isAdminUser } from "@/lib/admin-auth";
 import { buildInvalidSessionSignOutRedirect, getSessionAuthState } from "@/lib/session-guard";
 
 export default async function SettingsPage() {
@@ -17,7 +17,7 @@ export default async function SettingsPage() {
     if (!user) redirect("/signin?callbackUrl=%2Fdashboard%2Fsettings");
 
     const username = user.username || "GitHub user";
-    const isAdmin = username.toLowerCase() === DEFAULT_ADMIN_GITHUB_USERNAME.toLowerCase();
+    const isAdmin = isAdminUser(session);
 
     return (
         <div className="space-y-8 pb-10">
@@ -27,7 +27,7 @@ export default async function SettingsPage() {
                 </span>
                 <div>
                     <h1 className="text-3xl font-bold">Account settings</h1>
-                    <p className="mt-1 text-sm text-zinc-500">Review your connected account and Codyn access.</p>
+                    <p className="mt-1 text-sm text-zinc-500">Review your connected account and GitLens access.</p>
                 </div>
             </header>
 
@@ -58,7 +58,7 @@ export default async function SettingsPage() {
                 <section className="codyn-panel rounded-2xl border border-white/10 p-6">
                     <ShieldCheck className="h-6 w-6 text-blue-300" />
                     <h2 className="mt-4 text-lg font-semibold">Security and access</h2>
-                    <p className="mt-2 text-sm leading-6 text-zinc-400">Authentication is managed by GitHub. Codyn does not store a separate password for your account.</p>
+                    <p className="mt-2 text-sm leading-6 text-zinc-400">Authentication is managed by GitHub. GitLens does not store a separate password for your account.</p>
                     <a href="https://github.com/settings/security" target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-2 text-sm text-cyan-300 hover:text-cyan-200">
                         Manage GitHub security <ExternalLink className="h-4 w-4" />
                     </a>
@@ -67,7 +67,7 @@ export default async function SettingsPage() {
                 <section className="codyn-panel rounded-2xl border border-white/10 p-6">
                     <Mail className="h-6 w-6 text-cyan-300" />
                     <h2 className="mt-4 text-lg font-semibold">Support and privacy</h2>
-                    <p className="mt-2 text-sm leading-6 text-zinc-400">For account or data requests, contact devaanshdubey@gmail.com.</p>
+                    <p className="mt-2 text-sm leading-6 text-zinc-400">For account or data requests, contact the site administrator.</p>
                     <div className="mt-5 flex gap-4 text-sm">
                         <Link href="/privacy" className="text-cyan-300 hover:text-cyan-200">Privacy</Link>
                         <Link href="/terms" className="text-cyan-300 hover:text-cyan-200">Terms</Link>

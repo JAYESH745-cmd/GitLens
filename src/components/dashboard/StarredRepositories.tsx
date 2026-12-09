@@ -31,7 +31,7 @@ export function StarredRepositories() {
     <div className="space-y-6">
       <header>
         <div className="flex items-center gap-3"><span className="grid h-12 w-12 place-items-center rounded-2xl border border-amber-300/20 bg-amber-300/10 text-amber-300"><Star className="h-6 w-6 fill-current" /></span><div><p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#00d2ff]">Saved collection</p><h1 className="mt-1 text-3xl font-semibold">Starred repositories</h1></div></div>
-        <p className="mt-3 text-sm text-white/45">Saved in Codyn on this browser. These bookmarks do not change your GitHub stars.</p>
+        <p className="mt-3 text-sm text-white/45">Saved in GitLens on this browser. These bookmarks do not change your GitHub stars.</p>
       </header>
       {error && <p role="alert" className="rounded-xl border border-amber-300/20 bg-amber-300/5 p-4 text-sm text-amber-200">{error}</p>}
       {loading ? <div className="dashboard-panel grid min-h-56 place-items-center rounded-[26px]"><LoaderCircle className="h-7 w-7 animate-spin text-[#00d2ff]" /></div> : repositories.length ? (

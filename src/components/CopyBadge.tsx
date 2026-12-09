@@ -14,7 +14,7 @@ export function CopyBadge({ owner, repo }: CopyBadgeProps) {
     const [copied, setCopied] = useState(false);
 
     const baseUrl = getCanonicalSiteUrl();
-    const markdownSnippet = `[![Analyzed by Codyn](https://img.shields.io/badge/Analyzed%20by-Codyn-4F46E5?style=for-the-badge)](${baseUrl}/repo/${owner}/${repo})`;
+    const markdownSnippet = `[![Analyzed by GitLens](https://img.shields.io/badge/Analyzed%20by-GitLens-4F46E5?style=for-the-badge)](${baseUrl}/repo/${owner}/${repo})`;
 
     const handleCopy = async () => {
         try {
@@ -35,7 +35,7 @@ export function CopyBadge({ owner, repo }: CopyBadgeProps) {
                     </div>
                     <div>
                         <h3 className="text-base font-semibold text-zinc-200">Embed this Badge</h3>
-                        <p className="text-xs text-zinc-400 mt-0.5">Showcase Codyn&apos;s analysis directly in your repository&apos;s README.</p>
+                        <p className="text-xs text-zinc-400 mt-0.5">Showcase GitLens&apos;s analysis directly in your repository&apos;s README.</p>
                     </div>
                 </div>
                 <button
@@ -68,8 +68,8 @@ export function CopyBadge({ owner, repo }: CopyBadgeProps) {
                 <span className="text-zinc-500 uppercase tracking-wider text-xs font-semibold">Preview:</span>
                 <a href={`${baseUrl}/repo/${owner}/${repo}`} target="_blank" rel="noopener noreferrer" className="block transform hover:scale-105 transition-transform drop-shadow-[0_0_12px_rgba(79,70,229,0.2)] hover:drop-shadow-[0_0_16px_rgba(79,70,229,0.4)]">
                     <Image
-                        src="https://img.shields.io/badge/Analyzed%20by-Codyn-4F46E5?style=for-the-badge"
-                        alt="Analyzed by Codyn"
+                        src="https://img.shields.io/badge/Analyzed%20by-GitLens-4F46E5?style=for-the-badge"
+                        alt="Analyzed by GitLens"
                         width={154}
                         height={28}
                         className="h-7"

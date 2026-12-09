@@ -57,7 +57,7 @@ interface ChatInterfaceProps {
     initialPrompt?: string;
 }
 
-type SubmitMode = "normal" | "quick_scan" | "deep_scan";
+type SubmitMode = "normal" | "quick_scan" | "deep_scan" | "summary" | "similar";
 type HttpError = Error & { status?: number; code?: string };
 type ChatRunStatus = "RUNNING" | "COMPLETED" | "FAILED" | "CANCELLED";
 type ToolQuotaScope = "repo" | "profile";
@@ -78,7 +78,7 @@ interface ToolQuotaState {
     plan?: string;
 }
 
-const SUPPORT_EMAIL = "devaanshdubey@gmail.com";
+const SUPPORT_EMAIL = process.env.NEXT_PUBLIC_SUPPORT_EMAIL || "";
 
 function formatDuration(seconds: number): string {
     const normalized = Math.max(0, Math.floor(seconds));
@@ -490,7 +490,7 @@ export function ChatInterface({ repoContext, onToggleSidebar, initialPrompt }: C
 
             toast.error(isDeepScanLimitReached ? "Deep scan limit exhausted" : "Security scan failed", {
                 description: isDeepScanLimitReached
-                    ? "Your monthly deep scan limit is exhausted. Contact your Codyn administrator to review the limit."
+                    ? "Your monthly deep scan limit is exhausted. Contact your GitLens administrator to review the limit."
                     : errorMessage,
             });
 
@@ -498,7 +498,7 @@ export function ChatInterface({ repoContext, onToggleSidebar, initialPrompt }: C
                 ? {
                     id: placeholderMessageId,
                     role: "model",
-                    content: "Your deep scan limit is exhausted for this month.\n\nPlease contact your Codyn administrator to review the limit.",
+                    content: "Your deep scan limit is exhausted for this month.\n\nPlease contact your GitLens administrator to review the limit.",
                 }
                 : {
                     id: placeholderMessageId,
@@ -567,7 +567,8 @@ export function ChatInterface({ repoContext, onToggleSidebar, initialPrompt }: C
     const runRepoStreamingFlow = async (
         modelMsgId: string,
         combinedInputForServer: string,
-        selectedModelPreference: ModelPreference
+        selectedModelPreference: ModelPreference,
+        action: "chat" | "summary" | "similar" = "chat"
     ) => {
         const isThinkingStream = selectedModelPreference === "thinking";
         const eligibleFiles = repoContext.fileTree
@@ -612,6 +613,7 @@ export function ChatInterface({ repoContext, onToggleSidebar, initialPrompt }: C
                 history: historyForServer,
                 profileData: ownerProfile,
                 modelPreference: selectedModelPreference,
+                action,
                 runId,
             }),
         });
@@ -825,7 +827,7 @@ export function ChatInterface({ repoContext, onToggleSidebar, initialPrompt }: C
                 combinedInputForServer = `Focus on the following explicitly tagged files:\n${taggedFiles.map(f => `- ${f}`).join('\n')}\n\n${combinedInputForServer}`;
             }
             modelMsgId = startRepoStreamMessage(selectedModelPreference);
-            await runRepoStreamingFlow(modelMsgId, combinedInputForServer, selectedModelPreference);
+            await runRepoStreamingFlow(modelMsgId, combinedInputForServer, selectedModelPreference, submitMode === "summary" || submitMode === "similar" ? submitMode : "chat");
         } catch (error: unknown) {
 
             console.error(error);
@@ -848,7 +850,7 @@ export function ChatInterface({ repoContext, onToggleSidebar, initialPrompt }: C
                 replaceOrAppendModelMessage(modelMsgId, (id) => ({
                     id,
                     role: "model",
-                    content: "Usage limit reached for repo chat tools.\n\nPlease contact **devaanshdubey@gmail.com** for extended limits.",
+                    content: "Usage limit reached for repo chat tools. Please try again after the limit resets.",
                 }));
                 setShowToolQuotaModal(true);
             } else if (errorCode === "NEBIUS_DAILY_LIMIT") {
@@ -1003,7 +1005,7 @@ export function ChatInterface({ repoContext, onToggleSidebar, initialPrompt }: C
 
                         <div className="flex items-center gap-2 min-w-0 ml-2">
                             <h1 className="text-sm font-medium text-zinc-400 truncate flex items-center gap-1.5">
-                                <Link href="/chat" className="hidden md:inline hover:text-white transition-colors">Codyn</Link>
+                                <Link href="/chat" className="hidden md:inline hover:text-white transition-colors">GitLens</Link>
                                 <span className="hidden md:inline text-zinc-700">/</span>
                                 <span className="text-zinc-100 font-semibold tracking-tight">{repoContext.owner}</span>
                                 <span className="text-zinc-700">/</span>
@@ -1144,7 +1146,7 @@ export function ChatInterface({ repoContext, onToggleSidebar, initialPrompt }: C
                         className="absolute z-20 -translate-y-full -mt-2 px-3 py-1 bg-white text-black text-xs rounded-full shadow-lg border border-black/10 transition-transform transition-shadow duration-150 ease-out hover:-translate-y-[110%] hover:scale-105 hover:shadow-xl"
                         style={{ left: selectionAnchor.x, top: selectionAnchor.y }}
                     >
-                        Ask Codyn AI
+                        Ask GitLens AI
                     </button>
                 )}
                 {messages.map((msg) => {
@@ -1385,7 +1387,7 @@ export function ChatInterface({ repoContext, onToggleSidebar, initialPrompt }: C
                 {referenceText && (
                     <div className="max-w-4xl mx-auto">
                         <div className="flex items-center gap-2 bg-zinc-900 border border-white/10 rounded-lg px-3 py-2 text-xs text-zinc-300">
-                            <span className="text-zinc-400">Ask Codyn AI</span>
+                            <span className="text-zinc-400">Ask GitLens AI</span>
                             <span className="truncate">{referenceText}</span>
                             <button
                                 onClick={clearReference}
@@ -1397,6 +1399,11 @@ export function ChatInterface({ repoContext, onToggleSidebar, initialPrompt }: C
                         </div>
                     </div>
                 )}
+                <div className="mx-auto mb-2 flex max-w-4xl flex-wrap gap-2">
+                    <button type="button" disabled={loading || scanning} onClick={() => void handleSubmit(undefined, "Summarize this repository", "summary")} className="rounded-lg border border-cyan-400/25 bg-cyan-400/5 px-3 py-2 text-xs font-medium text-cyan-200 hover:bg-cyan-400/10 disabled:opacity-50">Summarize repository</button>
+                    <button type="button" disabled={loading || scanning} onClick={() => void handleSubmit(undefined, "Find similar repositories on GitHub", "similar")} className="rounded-lg border border-white/15 px-3 py-2 text-xs font-medium text-zinc-300 hover:bg-white/5 disabled:opacity-50">Find similar repositories</button>
+                </div>
+                <p className="mx-auto mb-2 max-w-4xl px-1 text-[11px] text-zinc-500">Repository chat sends selected source files to Gemini on the free plan or OpenAI on paid plans. Similar-repository search checks public GitHub repositories.</p>
                 <form id="chat-form" onSubmit={handleSubmit} className="max-w-4xl mx-auto relative">
                     <ChatInput
                         quotaNode={toolQuota && (
@@ -1434,6 +1441,7 @@ export function ChatInterface({ repoContext, onToggleSidebar, initialPrompt }: C
                         taggedFiles={taggedFiles}
                         onTaggedFilesChange={setTaggedFiles}
                         modelPreference={modelPreference}
+                        planBasedProvider
                         setModelPreference={setModelPreference}
                         onRequireAuth={() => {
                             setLoginModalCopy({

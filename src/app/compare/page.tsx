@@ -8,26 +8,26 @@ import { buildBreadcrumbStructuredData, buildItemListStructuredData } from "@/li
 export const metadata: Metadata = createSeoMetadata({
   title: "Compare Repository Analysis and Security Workflows",
   description:
-    "Compare Codyn workflows for repository analysis, AI code review, and security scanning across context depth and actionability.",
+    "Compare GitLens workflows for repository analysis, AI code review, and security scanning across context depth and actionability.",
   canonical: "/compare",
   ogImage: buildOgImageUrl("marketing", { variant: "compare" }),
-  ogTitle: "Compare Codyn Workflows and Alternatives",
+  ogTitle: "Compare GitLens Workflows and Alternatives",
   ogDescription: "See how context-aware analysis differs from snippet-first and rule-only workflows.",
 });
 
 const comparisonPages = [
   {
-    title: "Static Analysis vs Codyn",
+    title: "Static Analysis vs GitLens",
     href: "/static-analysis-vs-codyn",
     summary: "Compare rule-based static analysis and context-aware repository workflows.",
   },
   {
-    title: "Codyn vs SonarQube",
+    title: "GitLens vs SonarQube",
     href: "/codyn-vs-sonarqube",
-    summary: "Understand where SonarQube and Codyn can complement each other.",
+    summary: "Understand where SonarQube and GitLens can complement each other.",
   },
   {
-    title: "Codyn vs Snyk",
+    title: "GitLens vs Snyk",
     href: "/codyn-vs-snyk",
     summary: "Compare security context, triage quality, and actionability.",
   },
@@ -39,7 +39,7 @@ const breadcrumbSchema = buildBreadcrumbStructuredData([
 ]);
 
 const itemListSchema = buildItemListStructuredData({
-  name: "Codyn Comparison Guides",
+  name: "GitLens Comparison Guides",
   items: comparisonPages.map((item) => ({ name: item.title, path: item.href })),
 });
 

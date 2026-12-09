@@ -74,6 +74,8 @@ vi.mock("@/lib/cache", () => ({
     cacheQuerySelection: cacheQuerySelectionMock,
 }));
 
+vi.mock("@/lib/analytics", () => ({ trackSelectionPerformance: vi.fn() }));
+
 vi.mock("@/lib/github", () => ({
     getRecentRepoCommitsSnapshot: getRecentRepoCommitsSnapshotMock,
     getRecentProfileCommitsSnapshot: getRecentProfileCommitsSnapshotMock,

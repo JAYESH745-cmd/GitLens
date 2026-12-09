@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 
 import { Github, Star } from "lucide-react";
 import { fetchRepoDetails } from "@/app/actions";
+import { getProjectRepositoryUrl } from "@/lib/project-links";
 
 interface RepoWithStars {
     stargazers_count: number;
@@ -22,9 +23,12 @@ export function GitHubBadge() {
     const [stars, setStars] = useState<number | null>(null);
 
     useEffect(() => {
+        const repositoryUrl = getProjectRepositoryUrl();
+        if (!repositoryUrl) return;
+        const [owner, repo] = new URL(repositoryUrl).pathname.slice(1).split("/");
         const getStars = async () => {
             try {
-                const data = await fetchRepoDetails("DEVAANSH001", "Codyn");
+                const data = await fetchRepoDetails(owner, repo);
                 if (isRepoWithStars(data)) {
                     setStars(data.stargazers_count);
                 }
@@ -35,9 +39,12 @@ export function GitHubBadge() {
         getStars();
     }, []);
 
+    const repositoryUrl = getProjectRepositoryUrl();
+    if (!repositoryUrl) return null;
+
     return (
         <a
-            href="https://github.com/DEVAANSH001/Codyn"
+            href={repositoryUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="hover:scale-105 transition-transform cursor-pointer block"

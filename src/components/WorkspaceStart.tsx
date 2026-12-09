@@ -47,7 +47,7 @@ export function WorkspaceStart({
         <nav aria-label="Application" className="mx-auto flex h-20 max-w-6xl items-center justify-between gap-4 px-6">
           <Link href="/" className="flex items-center gap-3">
             <span className="codyn-brand-mark grid h-10 w-10 place-items-center rounded-xl"><LogoMark className="h-6 w-6 text-cyan-200" /></span>
-            <span className="text-lg font-semibold tracking-tight">Codyn <span className="ml-3 hidden text-xs font-normal text-white/35 sm:inline">Workspace</span></span>
+            <span className="text-lg font-semibold tracking-tight">GitLens <span className="ml-3 hidden text-xs font-normal text-white/35 sm:inline">Workspace</span></span>
           </Link>
           <Link href="/dashboard" className="repo-button"><LayoutDashboard size={15} /> My dashboard</Link>
         </nav>

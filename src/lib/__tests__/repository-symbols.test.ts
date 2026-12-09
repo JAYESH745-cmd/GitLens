@@ -42,7 +42,7 @@ describe("parseRepositorySource", () => {
     });
 
     it("returns an explicit coverage error for unsupported or malformed source", () => {
-        expect(parseRepositorySource("README.md", "# Codyn").parseError).toContain("JavaScript");
+        expect(parseRepositorySource("README.md", "# GitLens").parseError).toContain("JavaScript");
         expect(parseRepositorySource("src/broken.ts", "const = ;").parseError).toBeTruthy();
     });
 });

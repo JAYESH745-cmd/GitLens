@@ -63,7 +63,7 @@ interface ToolQuotaState {
     plan?: string;
 }
 
-const SUPPORT_EMAIL = "devaanshdubey@gmail.com";
+const SUPPORT_EMAIL = process.env.NEXT_PUBLIC_SUPPORT_EMAIL || "";
 
 function formatDuration(seconds: number): string {
     const normalized = Math.max(0, Math.floor(seconds));
@@ -663,7 +663,7 @@ export function ProfileChatInterface({
                 replaceOrAppendModelMessage(modelMsgId, (id) => ({
                     id,
                     role: "model",
-                    content: "Usage limit reached for profile chat tools.\n\nPlease contact **devaanshdubey@gmail.com** for extended limits.",
+                    content: "Usage limit reached for profile chat tools. Please try again after the limit resets.",
                 }));
                 setShowToolQuotaModal(true);
             } else if (errorCode === "NEBIUS_DAILY_LIMIT") {
@@ -894,7 +894,7 @@ export function ProfileChatInterface({
                         className="absolute z-20 -translate-y-full -mt-2 px-3 py-1 bg-white text-black text-xs rounded-full shadow-lg border border-black/10 transition-transform transition-shadow duration-150 ease-out hover:-translate-y-[110%] hover:scale-105 hover:shadow-xl"
                         style={{ left: selectionAnchor.x, top: selectionAnchor.y }}
                     >
-                        Ask Codyn AI
+                        Ask GitLens AI
                     </button>
                 )}
                 {messages.map((msg) => {
@@ -1038,7 +1038,7 @@ export function ProfileChatInterface({
                 {referenceText && (
                     <div className="max-w-3xl mx-auto">
                         <div className="flex items-center gap-2 bg-zinc-900 border border-white/10 rounded-lg px-3 py-2 text-xs text-zinc-300">
-                            <span className="text-zinc-400">Ask Codyn AI</span>
+                            <span className="text-zinc-400">Ask GitLens AI</span>
                             <span className="truncate">{referenceText}</span>
                             <button
                                 onClick={clearReference}

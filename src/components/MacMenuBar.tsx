@@ -18,7 +18,7 @@ export const MacMenuBar: React.FC = () => {
         {/* Left menu section */}
         <div className="flex items-center gap-4">
           <LogoMark className="w-3.5 h-3.5 text-[#00d2ff] flex-shrink-0" />
-          <span className="font-bold text-white tracking-wide">Codyn</span>
+          <span className="font-bold text-white tracking-wide">GitLens</span>
 
           <div className="flex items-center gap-4 text-white/70">
 

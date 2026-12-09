@@ -5,9 +5,9 @@ describe("resolveOgCardSpec", () => {
     it("falls back to the home marketing card for unknown types", () => {
         const spec = resolveOgCardSpec(new URLSearchParams("type=unknown"), "https://codyn.in");
 
-        expect(spec.eyebrow).toBe("Codyn");
-        expect(spec.title).toBe("AI-Powered Code Intelligence | Codyn");
-        expect(spec.asset).toBe("https://codyn.in/assets/landing_page.png");
+        expect(spec.eyebrow).toBe("GitLens");
+        expect(spec.title).toBe("AI-Powered Code Intelligence | GitLens");
+        expect(spec.asset).toBe("https://codyn.in/og.png");
         expect(spec.chips).toEqual(["Chat", "Analyze", "Secure"]);
     });
 
@@ -53,7 +53,7 @@ describe("resolveOgCardSpec", () => {
             "https://codyn.in",
         );
 
-        expect(spec.eyebrow).toBe("Codyn Security Report");
+        expect(spec.eyebrow).toBe("GitLens Security Report");
         expect(spec.title).toBe("acme/widget");
         expect(spec.description).toContain("Review 2 critical, 1 high, 0 medium, 4 low findings");
         expect(spec.description).toContain("Security Health Score 72/100 (B)");

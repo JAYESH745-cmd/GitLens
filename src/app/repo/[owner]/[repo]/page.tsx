@@ -101,22 +101,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     if (!valid) {
         return createSeoMetadata({
             title: `${owner}/${repo}`,
-            description: `Analyze ${owner}/${repo} architecture, code quality, and security with Codyn Agentic CAG.`,
+            description: `Analyze ${owner}/${repo} architecture, code quality, and security with GitLens Agentic CAG.`,
             canonical: `/repo/${owner}/${repo}`,
             ogImage: buildOgImageUrl("repo", { owner, repo }),
             ogTitle: `${owner}/${repo}`,
-            ogDescription: `Analyze ${owner}/${repo} architecture, code quality, and security with Codyn Agentic CAG.`,
+            ogDescription: `Analyze ${owner}/${repo} architecture, code quality, and security with GitLens Agentic CAG.`,
             noIndex: true,
         });
     }
 
     return createSeoMetadata({
         title: `${owner}/${repo}`,
-        description: `Analyze ${owner}/${repo} architecture, code quality, and security with Codyn Agentic CAG.`,
+        description: `Analyze ${owner}/${repo} architecture, code quality, and security with GitLens Agentic CAG.`,
         canonical: `/repo/${owner}/${repo}`,
         ogImage: buildOgImageUrl("repo", { owner, repo }),
         ogTitle: `${owner}/${repo}`,
-        ogDescription: `Analyze ${owner}/${repo} architecture, code quality, and security with Codyn Agentic CAG.`,
+        ogDescription: `Analyze ${owner}/${repo} architecture, code quality, and security with GitLens Agentic CAG.`,
         robots: shouldIndex
             ? { index: true, follow: true }
             : {
@@ -263,7 +263,7 @@ export default async function RepoPage({ params }: Props) {
                         AI Architecture Analysis
                     </h2>
                     <p className="text-zinc-300 leading-relaxed mb-6">
-                        This repository is indexed by Codyn. By analyzing <strong>{owner}/{repo}</strong> in our AI interface,
+                        This repository is indexed by GitLens. By analyzing <strong>{owner}/{repo}</strong> in our AI interface,
                         you can instantly generate complete architecture diagrams, visualize control flows, and perform automated security audits across the entire codebase.
                     </p>
                     <p className="text-zinc-400 mb-6">

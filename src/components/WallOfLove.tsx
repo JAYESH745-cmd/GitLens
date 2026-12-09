@@ -9,7 +9,7 @@ const testimonials = [
         name: "Alex Dev",
         handle: "@alexdev",
         role: "Senior Software Engineer",
-        content: "Codyn completely changed how I onboard into legacy codebases. What used to take 2 weeks of blindly reading code now takes me 30 minutes of chatting.",
+        content: "GitLens completely changed how I onboard into legacy codebases. What used to take 2 weeks of blindly reading code now takes me 30 minutes of chatting.",
         avatar: "https://i.pravatar.cc/150?u=alex",
     },
     {
@@ -30,14 +30,14 @@ const testimonials = [
         name: "Emily Chen",
         handle: "@emilyc",
         role: "Security Researcher",
-        content: "I use Codyn's deep analysis to instantly scan for vulnerable code patterns across hundreds of repos. It's shockingly accurate.",
+        content: "I use GitLens's deep analysis to instantly scan for vulnerable code patterns across hundreds of repos. It's shockingly accurate.",
         avatar: "https://i.pravatar.cc/150?u=emily",
     },
     {
         name: "Marcus Rodriguez",
         handle: "@marcusr",
         role: "Frontend Architect",
-        content: "Tired of tracking down where that one random React context is defined? Codyn just tells you instantly and shows you exactly how it's wired across your entire application architecture.",
+        content: "Tired of tracking down where that one random React context is defined? GitLens just tells you instantly and shows you exactly how it's wired across your entire application architecture.",
         avatar: "https://i.pravatar.cc/150?u=marcus",
     },
     {
@@ -57,7 +57,7 @@ export default function WallOfLove() {
                     Loved by developers
                 </h2>
                 <p className="text-zinc-400 text-lg">
-                    See what engineers are saying about Codyn.
+                    See what engineers are saying about GitLens.
                 </p>
             </div>
 

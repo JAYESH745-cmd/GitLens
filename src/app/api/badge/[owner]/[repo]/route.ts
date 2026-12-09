@@ -32,7 +32,7 @@ export async function GET(
             }
         }
 
-        const label = "Codyn";
+        const label = "GitLens";
         const svg = generateBadgeSvg(label, statusText, statusColor);
 
         return new NextResponse(svg, {
@@ -43,7 +43,7 @@ export async function GET(
         });
     } catch (error) {
         console.error("Badge generation error:", error);
-        const svg = generateBadgeSvg("Codyn", "error", "#9f9f9f");
+        const svg = generateBadgeSvg("GitLens", "error", "#9f9f9f");
         return new NextResponse(svg, {
             headers: {
                 "Content-Type": "image/svg+xml",

@@ -35,8 +35,8 @@ export function buildRootStructuredData() {
         "@type": "WebSite",
         "@id": `${baseUrl}#website`,
         url: baseUrl,
-        name: "Codyn",
-        alternateName: ["Codyn AI"],
+        name: "GitLens",
+        alternateName: ["GitLens AI"],
         potentialAction: {
           "@type": "SearchAction",
           target: `${baseUrl}/chat?q={search_term_string}`,
@@ -46,7 +46,7 @@ export function buildRootStructuredData() {
       {
         "@type": "Organization",
         "@id": `${baseUrl}#organization`,
-        name: "Codyn",
+        name: "GitLens",
         url: baseUrl,
         logo: {
           "@type": "ImageObject",
@@ -54,7 +54,6 @@ export function buildRootStructuredData() {
           width: 256,
           height: 256,
         },
-        sameAs: ["https://github.com/DEVAANSH001/Codyn"],
       },
     ],
   };

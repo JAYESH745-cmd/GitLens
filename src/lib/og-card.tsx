@@ -24,10 +24,10 @@ const DEFAULT_FOOTER = "Agentic CAG for GitHub repositories and developer profil
 
 const MARKETING_PRESETS: Record<string, Omit<OgCardSpec, "asset" | "assetAlt" | "accent" | "footer"> & { asset: string; accent: string }> = {
     home: {
-        eyebrow: "Codyn",
-        title: "AI-Powered Code Intelligence | Codyn",
+        eyebrow: "GitLens",
+        title: "AI-Powered Code Intelligence | GitLens",
         description: "Understand complex codebases instantly with Agentic CAG. Chat with any GitHub repository, generate architecture flowcharts, and run deep security scans.",
-        asset: "/assets/landing_page.png",
+        asset: "/og.png",
         accent: "#8b5cf6",
         chips: ["Chat", "Analyze", "Secure"],
         stats: [
@@ -37,9 +37,9 @@ const MARKETING_PRESETS: Record<string, Omit<OgCardSpec, "asset" | "assetAlt" | 
     },
     solutions: {
         eyebrow: "Solutions",
-        title: "Scalable Repository Intelligence | Codyn",
-        description: "Pick the right Codyn workflow for your team: deep repository analysis, context-aware code reviews, or automated security scans.",
-        asset: "/assets/dashboard_overview.png",
+        title: "Scalable Repository Intelligence | GitLens",
+        description: "Pick the right GitLens workflow for your team: deep repository analysis, context-aware code reviews, or automated security scans.",
+        asset: "/og.png",
         accent: "#38bdf8",
         chips: ["Analysis", "Review", "Security"],
         stats: [
@@ -49,9 +49,9 @@ const MARKETING_PRESETS: Record<string, Omit<OgCardSpec, "asset" | "assetAlt" | 
     },
     compare: {
         eyebrow: "Compare",
-        title: "The Next Gen of Code Analysis | Codyn",
+        title: "The Next Gen of Code Analysis | GitLens",
         description: "See why our Agentic CAG architecture outperforms traditional RAG for large-scale source code understanding and navigation.",
-        asset: "/assets/architecture_example.png",
+        asset: "/og.png",
         accent: "#42a5ff",
         chips: ["CAG vs RAG", "Full Context", "Zero Snippets"],
         stats: [
@@ -61,9 +61,9 @@ const MARKETING_PRESETS: Record<string, Omit<OgCardSpec, "asset" | "assetAlt" | 
     },
     explore: {
         eyebrow: "Explore",
-        title: "Discover Repositories | Codyn",
+        title: "Discover Repositories | GitLens",
         description: "Explore curated topic clusters and thousands of GitHub repositories with deep, AI-powered architectural insights.",
-        asset: "/assets/architecture_example.png",
+        asset: "/og.png",
         accent: "#14b8a6",
         chips: ["Topic Hubs", "Curated Repo", "Search"],
         stats: [
@@ -73,9 +73,9 @@ const MARKETING_PRESETS: Record<string, Omit<OgCardSpec, "asset" | "assetAlt" | 
     },
     trending: {
         eyebrow: "Trending",
-        title: "Trending Repositories | Codyn",
+        title: "Trending Repositories | GitLens",
         description: "Analyze the hottest GitHub repositories in real-time. Understand the code behind the trends with instant repository chat.",
-        asset: "/assets/dashboard_starred_repos.png",
+        asset: "/og.png",
         accent: "#60a5fa",
         chips: ["Weekly", "AI Insights", "Chat Now"],
         stats: [
@@ -87,7 +87,7 @@ const MARKETING_PRESETS: Record<string, Omit<OgCardSpec, "asset" | "assetAlt" | 
         eyebrow: "Analysis",
         title: "Evaluate unfamiliar repositories fast",
         description: "Understand architecture, code quality, and repository risk before you adopt or contribute.",
-        asset: "/assets/dashboard_overview.png",
+        asset: "/og.png",
         accent: "#f59e0b",
         chips: ["Due diligence", "Architecture", "Risk"],
         stats: [
@@ -99,7 +99,7 @@ const MARKETING_PRESETS: Record<string, Omit<OgCardSpec, "asset" | "assetAlt" | 
         eyebrow: "Code Review",
         title: "Review implementation with full context",
         description: "Context-aware code review across the repository, not just isolated diffs.",
-        asset: "/assets/dashboard_recent_scans.png",
+        asset: "/og.png",
         accent: "#8b5cf6",
         chips: ["Context", "Review", "Feedback"],
         stats: [
@@ -109,9 +109,9 @@ const MARKETING_PRESETS: Record<string, Omit<OgCardSpec, "asset" | "assetAlt" | 
     },
     "security-scanner": {
         eyebrow: "Security",
-        title: "Deep Security Repository Scanning | Codyn",
+        title: "Deep Security Repository Scanning | GitLens",
         description: "Find and fix vulnerabilities with Agentic CAG analysis. Actionable findings, severity context, and repo-wide risk assessments.",
-        asset: "/assets/security_report.png",
+        asset: "/og.png",
         accent: "#ef4444",
         chips: ["Vulns", "Audit", "Fixes"],
         stats: [
@@ -121,9 +121,9 @@ const MARKETING_PRESETS: Record<string, Omit<OgCardSpec, "asset" | "assetAlt" | 
     },
     about: {
         eyebrow: "Mission",
-        title: "The Mission Behind Codyn",
+        title: "The Mission Behind GitLens",
         description: "We help developers navigate unfamiliar codebases faster with context-intelligent AI that truly understands entire repositories.",
-        asset: "/assets/landing_page.png",
+        asset: "/og.png",
         accent: "#14b8a6",
         chips: ["Values", "Technology", "Our Story"],
         stats: [
@@ -133,8 +133,8 @@ const MARKETING_PRESETS: Record<string, Omit<OgCardSpec, "asset" | "assetAlt" | 
     },
     faq: {
         eyebrow: "Help Center",
-        title: "Frequently Asked Questions | Codyn",
-        description: "Detailed answers about Codyn for GitHub repository chat, AI code intelligence, and automated security scans.",
+        title: "Frequently Asked Questions | GitLens",
+        description: "Detailed answers about GitLens for GitHub repository chat, AI code intelligence, and automated security scans.",
         asset: "/og.png",
         accent: "#38bdf8",
         chips: ["Documentation", "Usage", "Limits"],
@@ -145,9 +145,9 @@ const MARKETING_PRESETS: Record<string, Omit<OgCardSpec, "asset" | "assetAlt" | 
     },
     privacy: {
         eyebrow: "Privacy",
-        title: "How Codyn handles data",
+        title: "How GitLens handles data",
         description: "Privacy guidance for account data, usage analytics, and scan-related information.",
-        asset: "/assets/security_report.png",
+        asset: "/og.png",
         accent: "#0ea5e9",
         chips: ["Retention", "Account data", "Audit trail"],
         stats: [
@@ -157,9 +157,9 @@ const MARKETING_PRESETS: Record<string, Omit<OgCardSpec, "asset" | "assetAlt" | 
     },
     terms: {
         eyebrow: "Terms",
-        title: "Codyn usage terms",
-        description: "Guidelines for using Codyn responsibly across public and authorized workflows.",
-        asset: "/assets/architecture_example.png",
+        title: "GitLens usage terms",
+        description: "Guidelines for using GitLens responsibly across public and authorized workflows.",
+        asset: "/og.png",
         accent: "#f59e0b",
         chips: ["Usage", "Policy", "Compliance"],
         stats: [
@@ -170,8 +170,8 @@ const MARKETING_PRESETS: Record<string, Omit<OgCardSpec, "asset" | "assetAlt" | 
     "coming-soon": {
         eyebrow: "Roadmap",
         title: "Something new is coming",
-        description: "Preview the next Codyn feature or page that is on the roadmap.",
-        asset: "/assets/dashboard_recent_scans.png",
+        description: "Preview the next GitLens feature or page that is on the roadmap.",
+        asset: "/og.png",
         accent: "#42a5ff",
         chips: ["In progress", "Fresh build", "Watch this space"],
         stats: [
@@ -182,20 +182,20 @@ const MARKETING_PRESETS: Record<string, Omit<OgCardSpec, "asset" | "assetAlt" | 
 };
 
 const MARKETING_ASSET_FALLBACKS: Record<string, string> = {
-    home: "/assets/landing_page.png",
+    home: "/og.png",
     blog: "/og.png",
-    solutions: "/assets/dashboard_overview.png",
-    compare: "/assets/architecture_example.png",
-    explore: "/assets/architecture_example.png",
-    trending: "/assets/dashboard_starred_repos.png",
-    "github-repository-analysis": "/assets/dashboard_overview.png",
-    "ai-code-review-tool": "/assets/dashboard_recent_scans.png",
-    "security-scanner": "/assets/security_report.png",
-    about: "/assets/landing_page.png",
+    solutions: "/og.png",
+    compare: "/og.png",
+    explore: "/og.png",
+    trending: "/og.png",
+    "github-repository-analysis": "/og.png",
+    "ai-code-review-tool": "/og.png",
+    "security-scanner": "/og.png",
+    about: "/og.png",
     faq: "/og.png",
-    privacy: "/assets/security_report.png",
-    terms: "/assets/architecture_example.png",
-    "coming-soon": "/assets/dashboard_recent_scans.png",
+    privacy: "/og.png",
+    terms: "/og.png",
+    "coming-soon": "/og.png",
 };
 
 function safeInt(value: string | null | undefined): number | null {
@@ -249,7 +249,7 @@ function marketingSpec(page: string | null, baseUrl: string, overrides: Partial<
 function repoSpec(params: URLSearchParams, baseUrl: string): OgCardSpec {
     const owner = normalizeMetaText(params.get("owner")) || "developer";
     const repo = normalizeMetaText(params.get("repo")) || "repository";
-    const description = truncateMetaText(params.get("description") || "Analyze architecture, code quality, and security with Codyn.", 170);
+    const description = truncateMetaText(params.get("description") || "Analyze architecture, code quality, and security with GitLens.", 170);
     const stars = safeInt(params.get("stars"));
     const forks = safeInt(params.get("forks"));
     const language = normalizeMetaText(params.get("language"));
@@ -335,7 +335,7 @@ function reportSpec(params: URLSearchParams, baseUrl: string): OgCardSpec {
     const accent = normalizeAccent(params.get("accent"), critical > 0 ? "#ef4444" : "#22c55e");
 
     return {
-        eyebrow: "Codyn Security Report",
+        eyebrow: "GitLens Security Report",
         title: truncateMetaText(`${owner}/${repo}`, 90),
         description: buildReportSummaryDescription({
             critical,
@@ -346,13 +346,13 @@ function reportSpec(params: URLSearchParams, baseUrl: string): OgCardSpec {
             grade: grade || undefined,
             trend: trend || undefined,
         }),
-        asset: assetUrl(baseUrl, params.get("asset"), "/assets/security_report.png"),
+        asset: assetUrl(baseUrl, params.get("asset"), "/og.png"),
         assetAlt: `${owner}/${repo} security report preview`,
         accent,
         chips: [
             health !== null ? `Health ${health}/100` : "Security scan",
             grade ? `Grade ${grade}` : `${critical + high + medium + low} findings`,
-            depth || "Codyn report",
+            depth || "GitLens report",
         ],
         stats: [
             { label: "Critical", value: critical.toLocaleString() },
@@ -378,7 +378,7 @@ function topicSpec(params: URLSearchParams, baseUrl: string): OgCardSpec {
         eyebrow: "Topic Hub",
         title: truncateMetaText(`Best ${topic} repositories`, 90),
         description,
-        asset: assetUrl(baseUrl, params.get("asset"), "/assets/architecture_example.png"),
+        asset: assetUrl(baseUrl, params.get("asset"), "/og.png"),
         assetAlt: `${topic} repository topic preview`,
         accent,
         chips: [
@@ -433,7 +433,7 @@ export function OgCard({ spec }: { spec: OgCardSpec }) {
     ).toString();
 
     const titleLength = spec.title.length;
-    const isBrandOnly = spec.title === "Codyn";
+    const isBrandOnly = spec.title === "GitLens";
     const accentColor = spec.accent || "#3182ce"; // Default blue
     
     const isSplit = spec.layout === "split";

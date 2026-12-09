@@ -7,11 +7,11 @@ import { FAQ_PAGE_ITEMS } from "@/lib/faq-data";
 
 export const metadata: Metadata = createSeoMetadata({
     title: "FAQ",
-    description: "Frequently asked questions about Codyn's Agentic CAG, GitHub repository analysis, architecture visualization, and security scanning.",
+    description: "Frequently asked questions about GitLens's Agentic CAG, GitHub repository analysis, architecture visualization, and security scanning.",
     canonical: "/faq",
     ogImage: buildOgImageUrl("marketing", { variant: "faq" }),
-    ogTitle: "Codyn FAQ",
-    ogDescription: "Frequently asked questions about Codyn's repository analysis and security scanning.",
+    ogTitle: "GitLens FAQ",
+    ogDescription: "Frequently asked questions about GitLens's repository analysis and security scanning.",
 });
 
 export default function FAQPage() {
@@ -37,7 +37,7 @@ export default function FAQPage() {
             
             <div className="mb-12">
                 <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-4 text-white">Frequently Asked Questions</h1>
-                <p className="text-lg text-zinc-400">Everything you need to know about analyzing, visualizing, and querying GitHub repositories with Codyn.</p>
+                <p className="text-lg text-zinc-400">Everything you need to know about analyzing, visualizing, and querying GitHub repositories with GitLens.</p>
             </div>
 
             <div className="space-y-8">

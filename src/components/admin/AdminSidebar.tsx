@@ -41,7 +41,7 @@ export default function AdminSidebar() {
             <div className="w-8 h-8 flex items-center justify-center group-hover:scale-110 transition-transform">
               <LogoMark className="h-8 w-8 text-cyan-300" />
             </div>
-            <span className="font-bold text-xl tracking-tight">Codyn</span>
+            <span className="font-bold text-xl tracking-tight">GitLens</span>
           </Link>
         )}
         <button

@@ -184,9 +184,9 @@ export default function MyReposPage() {
                     <h3 className="text-xl font-semibold mb-2">No repositories found</h3>
                     <p className="text-zinc-500 max-w-sm">
                         {searchQuery ? "Try adjusting your search query." : visibilityFilter === "private" ?
-                            "No private repositories are available to this GitHub connection. Grant Codyn repository access in GitHub, then reconnect." :
+                            "No private repositories are available to this GitHub connection. Grant GitLens repository access in GitHub, then reconnect." :
                             visibilityFilter === "public" ? "No public repositories found." :
-                            "No repositories are available to this GitHub connection. If a private or organization repository is missing, grant Codyn access in GitHub and reconnect."}
+                            "No repositories are available to this GitHub connection. If a private or organization repository is missing, grant GitLens access in GitHub and reconnect."}
                     </p>
                 </div>
             ) : (

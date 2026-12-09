@@ -27,7 +27,7 @@ export function SystemDesignShowcase() {
             Turn a repository into a <span className="blue-gradient-text">system map.</span>
           </h2>
           <p className="mt-6 max-w-2xl text-base leading-7 text-white/60">
-            Codyn traces the codebase before drawing. Generate a high-level Mermaid architecture view or a detailed PlantUML system design with evidence from real files.
+            GitLens traces the codebase before drawing. Generate a high-level Mermaid architecture view or a detailed PlantUML system design with evidence from real files.
           </p>
           <ul className="mt-8 space-y-3">
             {capabilities.map((capability) => <li key={capability} className="flex items-start gap-3 text-sm leading-6 text-white/65"><CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-[#63d8ff]" />{capability}</li>)}

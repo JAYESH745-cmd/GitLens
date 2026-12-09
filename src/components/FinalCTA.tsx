@@ -28,7 +28,7 @@ export const FinalCTA: React.FC = () => {
           </h2>
 
           <p className="mt-6 text-white/70 max-w-md mx-auto text-sm leading-[1.6]">
-            Join thousands of developers, architects, and security teams who talk directly with their repositories using Codyn CAG engine.
+            Join thousands of developers, architects, and security teams who talk directly with their repositories using GitLens CAG engine.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">

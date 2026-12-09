@@ -49,7 +49,7 @@ type StreamChunkShape = {
 
 const MAX_REPO_COMMITS = 10;
 const MAX_PROFILE_COMMITS = 20;
-const SUPPORT_EMAIL = "devaanshdubey@gmail.com";
+const SUPPORT_EMAIL = process.env.NEXT_PUBLIC_SUPPORT_EMAIL || "the site administrator";
 const MAX_GITHUB_CALLS_PER_FUNCTION = 2;
 const PROFILE_REPO_SAMPLE_SIZE = 1;
 let _modernGenAI: GoogleGenAI | null = null;
@@ -63,7 +63,7 @@ function getModernGenAI(): GoogleGenAI {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
     throw new Error(
-      "[Codyn] GEMINI_API_KEY environment variable is not set. " +
+      "[GitLens] GEMINI_API_KEY environment variable is not set. " +
       "Add it to your .env.local file or deployment environment secrets."
     );
   }

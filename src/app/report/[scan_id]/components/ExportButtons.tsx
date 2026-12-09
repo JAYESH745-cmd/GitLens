@@ -25,7 +25,7 @@ export function ExportButtons({ scan }: ExportButtonsProps) {
 
             let md = `# Security Scan Report: ${scan.owner}/${scan.repo}\n\n`;
             md += `**Generated:** ${date} at ${time}\n`;
-            md += `**Analyzer:** Codyn Security Bot\n`;
+            md += `**Analyzer:** GitLens Security Bot\n`;
             md += `**Depth:** ${scan.depth === 'deep' ? 'Deep Analysis' : 'Quick Scan'}\n\n`;
             md += `---\n\n`;
 
@@ -61,7 +61,7 @@ export function ExportButtons({ scan }: ExportButtonsProps) {
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `codyn-scan-${scan.owner}-${scan.repo}.md`;
+            a.download = `gitlens-scan-${scan.owner}-${scan.repo}.md`;
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);

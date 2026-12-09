@@ -69,4 +69,20 @@ describe("auth.config callbacks", () => {
         const resultWithError = result as { error?: string } | undefined;
         expect(resultWithError?.error).toBe(INVALID_SESSION_ERROR_CODE);
     });
+
+    it("reports admin status from the configured GitHub username", async () => {
+        const previous = process.env.ADMIN_GITHUB_USERNAME;
+        try {
+            process.env.ADMIN_GITHUB_USERNAME = "my-account";
+            const result = await authConfig.callbacks?.session?.({
+                session: { expires: "2099-01-01", user: { name: "Test" } },
+                token: { sub: "user-1", username: "My-Account" },
+                user: undefined, newSession: undefined, trigger: "update",
+            } as never);
+            expect(result?.user).toMatchObject({ username: "My-Account", isAdmin: true });
+        } finally {
+            if (previous === undefined) delete process.env.ADMIN_GITHUB_USERNAME;
+            else process.env.ADMIN_GITHUB_USERNAME = previous;
+        }
+    });
 });

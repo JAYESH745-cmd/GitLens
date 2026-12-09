@@ -109,7 +109,7 @@ export async function GET() {
                             }}
                         >
                             <span>Powered by</span>
-                            <span style={{ color: '#42a5ff', fontWeight: 600 }}>Codyn AI</span>
+                            <span style={{ color: '#42a5ff', fontWeight: 600 }}>GitLens AI</span>
                         </div>
                     </div>
                 </div>

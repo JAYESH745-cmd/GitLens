@@ -12,7 +12,7 @@ import {
 export const metadata: Metadata = createSeoMetadata({
   title: "Repository Security Scanner",
   description:
-    "Scan GitHub repositories for actionable security risks with Codyn and prioritize remediation using architecture-aware context.",
+    "Scan GitHub repositories for actionable security risks with GitLens and prioritize remediation using architecture-aware context.",
   canonical: "/security-scanner",
   keywords: [
     "repository security scanner",
@@ -30,9 +30,9 @@ export const metadata: Metadata = createSeoMetadata({
 
 const faqItems = [
   {
-    question: "What does Codyn security scanning focus on?",
+    question: "What does GitLens security scanning focus on?",
     answer:
-      "Codyn focuses on practical risk prioritization by pairing findings with architecture and implementation context.",
+      "GitLens focuses on practical risk prioritization by pairing findings with architecture and implementation context.",
   },
   {
     question: "Can this support open-source due diligence?",
@@ -69,7 +69,7 @@ const breadcrumbSchema = buildBreadcrumbStructuredData([
 
 const faqSchema = buildFaqStructuredData(faqItems);
 const softwareSchema = buildSoftwareApplicationStructuredData({
-  name: "Codyn Security Scanner",
+  name: "GitLens Security Scanner",
   description:
     "Context-aware repository security scanner for actionable risk triage and remediation planning.",
   path: "/security-scanner",
@@ -102,7 +102,7 @@ export default function SecurityScannerPage() {
             AI Security Scanner for Repositories
           </h1>
           <p className="text-zinc-300 text-lg leading-relaxed mb-4">
-            Codyn helps teams identify and prioritize repository security risks using architecture-aware
+            GitLens helps teams identify and prioritize repository security risks using architecture-aware
             analysis so remediation work starts with the issues most likely to impact real systems.
           </p>
           <p className="text-zinc-400 leading-relaxed">
@@ -125,7 +125,7 @@ export default function SecurityScannerPage() {
           <h2 className="text-2xl font-semibold mb-4">Why context-aware security scanning matters</h2>
           <p className="text-zinc-300 leading-relaxed mb-4">
             Security backlogs often grow because findings are difficult to prioritize across busy engineering roadmaps.
-            Codyn improves this by connecting findings to module criticality and implementation behavior.
+            GitLens improves this by connecting findings to module criticality and implementation behavior.
           </p>
           <h3 className="text-xl font-medium mb-2">Prioritize what can hurt production first</h3>
           <p className="text-zinc-300 leading-relaxed mb-4">
@@ -177,7 +177,7 @@ export default function SecurityScannerPage() {
               Repository Risk Analysis
             </Link>
             <Link href="/codyn-vs-snyk" className="px-4 py-2 rounded-lg border border-zinc-700 hover:bg-zinc-900 transition-colors">
-              Codyn vs Snyk
+              GitLens vs Snyk
             </Link>
           </div>
         </section>

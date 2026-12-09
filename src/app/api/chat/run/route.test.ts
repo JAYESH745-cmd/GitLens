@@ -25,7 +25,7 @@ function request(
         method: "POST",
         headers: {
             "Content-Type": "application/json",
-            "User-Agent": "Codyn test browser",
+            "User-Agent": "GitLens test browser",
             ...headers,
         },
         body: JSON.stringify(body),

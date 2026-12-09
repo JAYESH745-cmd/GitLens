@@ -6,7 +6,7 @@ export const Footer: React.FC = () => {
     <footer className="max-w-6xl mx-auto px-6 py-12 border-t border-white/10 relative z-10 text-xs text-white/40 flex flex-col sm:flex-row items-center justify-between gap-4">
       <div className="flex items-center gap-3">
         <LogoMark className="w-5 h-5 text-[#00d2ff]" />
-        <span className="font-medium text-white/70">Codyn Intelligence Inc. © {new Date().getFullYear()}</span>
+        <span className="font-medium text-white/70">GitLens Intelligence Inc. © {new Date().getFullYear()}</span>
       </div>
 
       <div className="flex items-center gap-6">

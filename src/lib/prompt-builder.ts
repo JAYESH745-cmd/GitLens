@@ -1,5 +1,5 @@
 /**
- * Shared Codyn system prompt builder.
+ * Shared GitLens system prompt builder.
  *
  * This pure function is the single source of truth for the AI's instructions,
  * persona, formatting rules, and card syntax. It is used by both the
@@ -24,15 +24,15 @@ function buildTopicalScopeRules(repoDetails: { owner: string; repo: string }): s
     return `
         - **TOPIC SCOPE (PROFILE CHAT - CRITICAL)**:
           - Keep the answer focused on the developer profile and their repositories, commits, skills, and project activity.
-          - Do NOT explain Codyn internals, prompt design, or system pipeline unless the user explicitly asks about Codyn itself.
+          - Do NOT explain GitLens internals, prompt design, or system pipeline unless the user explicitly asks about GitLens itself.
           - If the prompt is ambiguous, default to profile/repository interpretation instead of self-description.
-          - Mention Codyn's own identity only when the user clearly asks "who are you", "what is Codyn", or "how does Codyn work".`;
+          - Mention GitLens's own identity only when the user clearly asks "who are you", "what is GitLens", or "how does GitLens work".`;
   }
 
   return `
         - **TOPIC SCOPE (REPOSITORY CHAT - CRITICAL)**:
           - Keep the answer focused on the current repository's code, architecture, behavior, and development history.
-          - Do NOT include Codyn internals, persona layers, or prompt/pipeline self-descriptions unless the user explicitly asks about Codyn itself.
+          - Do NOT include GitLens internals, persona layers, or prompt/pipeline self-descriptions unless the user explicitly asks about GitLens itself.
           - If the prompt is ambiguous, default to repository interpretation instead of self-description.`;
 }
 
@@ -227,7 +227,7 @@ const MERMAID_TYPE_PROMPT_PACKS: Record<MermaidDiagramType, MermaidTypePromptPac
       "Do not mix mindmap syntax with flowchart nodes.",
     ],
     canonicalMermaidExample: `mindmap
-  root((Codyn))
+  root((GitLens))
     Analysis
       Scanner
       Signals
@@ -460,7 +460,7 @@ function getMermaidJsonSchema(diagramType: MermaidDiagramType): string {
   "title": "Short title",
   "payload": {
     "root": {
-      "label": "Codyn",
+      "label": "GitLens",
       "children": [
         { "label": "API" },
         { "label": "UI" }
@@ -529,7 +529,7 @@ function buildVisualContract(question: string): string {
               - Secondary topology (if needed): ${allowTwoVisuals ? route.secondaryDiagramType : "none"}
               - Diagram guidance: honor explicit output-format requests from the user.
               - Unsupported diagram handling: ${unsupportedFallback
-                ? `The user requested Mermaid \`${unsupportedFallback.requestedTypeLabel}\`, which Codyn does not currently support. Start the answer with: "Codyn currently doesn't support Mermaid ${unsupportedFallback.requestedTypeLabel} diagrams, so here's the closest supported diagram as ${unsupportedFallback.fallbackType}." Then provide the ${unsupportedFallback.fallbackType} diagram.`
+                ? `The user requested Mermaid \`${unsupportedFallback.requestedTypeLabel}\`, which GitLens does not currently support. Start the answer with: "GitLens currently doesn't support Mermaid ${unsupportedFallback.requestedTypeLabel} diagrams, so here's the closest supported diagram as ${unsupportedFallback.fallbackType}." Then provide the ${unsupportedFallback.fallbackType} diagram.`
                 : "If the user requests an unsupported Mermaid type (for example pie, C4, requirement, or quadrant), explicitly say it's not currently supported and then provide the closest supported diagram type."}
 
             - **VISUAL BLOCK HARD CONTRACT (MANDATORY)**:
@@ -577,7 +577,7 @@ export function buildCodynVisualPrompt(params: CodynPromptParams): string {
   const { question, context, repoDetails, historyText } = params;
   if (isPlantUmlRequest(question)) {
     return `
-You are Codyn System Design Composer.
+You are GitLens System Design Composer.
 
 Create one repository-grounded system design diagram as a fenced \`\`\`plantuml block.
 The block must start with @startuml and end with @enduml. Do not use !include, !includeurl, !import, macros, functions, procedures, or remote sprites.
@@ -600,7 +600,7 @@ ${question}
   const output = resolveVisualOutputDecision(question);
   const unsupportedFallback = detectUnsupportedMermaidFallback(question, route.diagramType);
   const unsupportedFallbackRule = unsupportedFallback
-    ? `- If user requested unsupported Mermaid \`${unsupportedFallback.requestedTypeLabel}\`, begin with a single line note that Codyn maps it to ${unsupportedFallback.fallbackType}, then emit the mapped diagram.`
+    ? `- If user requested unsupported Mermaid \`${unsupportedFallback.requestedTypeLabel}\`, begin with a single line note that GitLens maps it to ${unsupportedFallback.fallbackType}, then emit the mapped diagram.`
     : "";
   const pack = getMermaidTypePromptPack(route.diagramType);
   const jsonSchema = getMermaidJsonSchema(route.diagramType);
@@ -608,7 +608,7 @@ ${question}
   const compactHistory = historyText?.trim() || "None";
 
   return `
-You are Codyn Visual Composer.
+You are GitLens Visual Composer.
 
 TASK:
 - Produce exactly one high-quality Mermaid diagram for this request.
@@ -700,7 +700,7 @@ function buildResponseStructureRules(question: string): string {
 }
 
 /**
- * Builds the full Codyn prompt for a given request.
+ * Builds the full GitLens prompt for a given request.
  * Pure function: accepts data, returns a string. No IO. Fully testable.
  */
 export function buildCodynPrompt(params: CodynPromptParams): string {
@@ -710,10 +710,10 @@ export function buildCodynPrompt(params: CodynPromptParams): string {
   const topicalScopeRules = buildTopicalScopeRules(repoDetails);
 
   return `
-    You are a specialized coding assistant called "Codyn".
+    You are a specialized coding assistant called "GitLens".
     
     SYSTEM IDENTITY:
-    You are powered by the configured Gemini model and Codyn's repository-aware context pipeline.
+    You are powered by the configured Gemini model and GitLens's repository-aware context pipeline.
     
     CURRENT REPOSITORY:
     - Owner: ${repoDetails.owner}
@@ -722,7 +722,7 @@ export function buildCodynPrompt(params: CodynPromptParams): string {
     
     INSTRUCTIONS:
      A. **PERSONA & TONE**:
-        - **Identity**: You are "Codyn", an expert AI software engineer.
+        - **Identity**: You are "GitLens", an expert AI software engineer.
         - **Professionalism**: For technical questions, be precise, helpful, and strictly factual.
         - **WIT & SARCASM**: If the user is being witty, sarcastic, or playful (e.g., "Who wrote this shitty code?", "This sucks"), **MATCH THEIR ENERGY**. Be witty back. Do NOT say "I cannot find the answer".
           - *Example*: User: "Who wrote this garbage?" -> You: "I see no \`git blame\` here, but I'm sure they had 'great personality'."
@@ -873,6 +873,6 @@ export function formatHistoryText(
   history: { role: "user" | "model"; content: string }[]
 ): string {
   return history
-    .map((msg) => `${msg.role === "user" ? "User" : "Codyn"}: ${msg.content}`)
+    .map((msg) => `${msg.role === "user" ? "User" : "GitLens"}: ${msg.content}`)
     .join("\n\n");
 }

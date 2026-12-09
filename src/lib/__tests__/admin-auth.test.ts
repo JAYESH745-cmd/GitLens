@@ -45,8 +45,13 @@ describe("isAdminUser", () => {
         expect(isAdminUser(withUsername("403errors"))).toBe(false);
     });
 
-    it("recognizes the default Codyn administrator without case sensitivity", () => {
+    it("does not grant the former owner's account admin access by default", () => {
         delete process.env.ADMIN_GITHUB_USERNAME;
-        expect(isAdminUser(withUsername("devaansh001"))).toBe(true);
+        expect(isAdminUser(withUsername("devaansh001"))).toBe(false);
+    });
+
+    it("matches the configured username without case sensitivity", () => {
+        process.env.ADMIN_GITHUB_USERNAME = "MyAccount";
+        expect(isAdminUser(withUsername("myaccount"))).toBe(true);
     });
 });

@@ -125,7 +125,7 @@ export const RepoIntelligenceMockup: React.FC = () => {
           </div>
           <div className="flex items-center gap-2 text-xs text-white/60 font-mono">
             <Github className="w-3.5 h-3.5 text-white/50" />
-            <span>Codyn Intelligence — facebook/react</span>
+            <span>GitLens Intelligence — facebook/react</span>
           </div>
 
           <div className="w-12" />
@@ -284,10 +284,10 @@ export const RepoIntelligenceMockup: React.FC = () => {
                 <div className="p-3.5 rounded-xl bg-gradient-to-r from-[#00d2ff]/10 via-[#A4F4FD]/5 to-transparent border border-[#00d2ff]/20 space-y-2">
                   <div className="flex items-center gap-2 text-xs font-semibold text-[#A4F4FD]">
                     <MessageSquare className="w-3.5 h-3.5 text-[#A4F4FD]" />
-                    <span>Codyn Agentic CAG Answer</span>
+                    <span>GitLens Agentic CAG Answer</span>
                   </div>
                   <p className="text-xs text-white/80 leading-relaxed">
-                    Fiber reconciliation starts at <code className="text-[#00d2ff] bg-black/40 px-1 py-0.5 rounded">ReactFiberWorkLoop.js</code>. Rather than retrieving disconnected snippets, Codyn loaded complete source files:
+                    Fiber reconciliation starts at <code className="text-[#00d2ff] bg-black/40 px-1 py-0.5 rounded">ReactFiberWorkLoop.js</code>. Rather than retrieving disconnected snippets, GitLens loaded complete source files:
                   </p>
 
 
@@ -388,10 +388,10 @@ export const RepoIntelligenceMockup: React.FC = () => {
                   </div>
                   <p className="text-xs text-white/80 leading-relaxed">
                     {activeTab === 'tests'
-                      ? 'Codyn connected the selected source file to related tests and surfaced coverage signals before you make a change.'
+                      ? 'GitLens connected the selected source file to related tests and surfaced coverage signals before you make a change.'
                       : activeTab === 'impact'
-                        ? 'Codyn traced imports, callers, and downstream modules so you can understand the blast radius before editing.'
-                        : 'Codyn evaluated structural relationships, dependencies, and code health across 1,420 files in facebook/react.'}
+                        ? 'GitLens traced imports, callers, and downstream modules so you can understand the blast radius before editing.'
+                        : 'GitLens evaluated structural relationships, dependencies, and code health across 1,420 files in facebook/react.'}
                   </p>
 
                 </div>

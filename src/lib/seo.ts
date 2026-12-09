@@ -4,7 +4,7 @@ export type OgCardVariant = "home" | "repo" | "profile" | "report" | "topic" | "
 
 export type ChatIntent = "architecture" | "security" | "explain" | "general";
 
-const BRAND_NAME = "Codyn";
+const BRAND_NAME = "GitLens";
 const BRAND_TWITTER_HANDLE = "@_sam2903";
 const OG_IMAGE_WIDTH = 1200;
 const OG_IMAGE_HEIGHT = 630;

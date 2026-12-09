@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SavedReport } from "@/components/repository/SavedReport";
 
 export const metadata: Metadata = {
-    title: "Browser saved scan | Codyn",
+    title: "Browser saved scan | GitLens",
     robots: { index: false, follow: false },
 };
 

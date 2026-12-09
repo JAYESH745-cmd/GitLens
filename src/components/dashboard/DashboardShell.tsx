@@ -68,11 +68,11 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
         }`}
       >
         <div className="flex h-20 items-center justify-between px-4">
-          <Link href="/" aria-label="Codyn home" className="dashboard-focus flex items-center gap-3 rounded-lg">
+          <Link href="/" aria-label="GitLens home" className="dashboard-focus flex items-center gap-3 rounded-lg">
             <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-[#00d2ff]/25 bg-[#00d2ff]/10 text-[#8deaff]">
               <LogoMark className="h-5 w-5" />
             </span>
-            {!collapsed && <span className="text-xl font-bold tracking-tight">Codyn</span>}
+            {!collapsed && <span className="text-xl font-bold tracking-tight">GitLens</span>}
           </Link>
           {!collapsed && (
             <button
@@ -112,7 +112,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
           <span className="grid h-9 w-9 place-items-center rounded-xl border border-[#00d2ff]/25 bg-[#00d2ff]/10 text-[#8deaff]">
             <LogoMark className="h-4 w-4" />
           </span>
-          Codyn
+          GitLens
         </Link>
         <button
           type="button"
@@ -145,7 +145,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
             >
               <div className="flex h-20 items-center justify-between px-5">
                 <div className="flex items-center gap-3 text-lg font-bold">
-                  <LogoMark className="h-5 w-5 text-[#00d2ff]" /> Codyn
+                  <LogoMark className="h-5 w-5 text-[#00d2ff]" /> GitLens
                 </div>
                 <button type="button" onClick={() => setMobileOpen(false)} className="dashboard-focus rounded-lg p-2 text-white/60" aria-label="Close navigation">
                   <X className="h-5 w-5" />

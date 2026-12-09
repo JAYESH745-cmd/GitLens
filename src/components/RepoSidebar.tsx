@@ -221,9 +221,9 @@ export function RepoSidebar({ fileTree, repoName, isOpen, onClose, onFileDoubleC
                 isOpen ? "translate-x-0" : "-translate-x-full"
             )}>
                 <div className="codyn-toolbar flex h-16 shrink-0 items-center justify-between border-b border-white/10 px-4">
-                    <Link href="/chat" className="flex items-center gap-2.5" aria-label="Codyn workspace">
+                    <Link href="/chat" className="flex items-center gap-2.5" aria-label="GitLens workspace">
                         <span className="codyn-brand-mark grid h-8 w-8 place-items-center rounded-lg"><LogoMark className="h-5 w-5 text-cyan-200" /></span>
-                        <span className="font-semibold tracking-tight">Codyn</span>
+                        <span className="font-semibold tracking-tight">GitLens</span>
                     </Link>
                     <Link href="/chat" className="text-xs text-white/45 hover:text-cyan-200">New analysis</Link>
                 </div>
