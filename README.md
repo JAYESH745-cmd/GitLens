@@ -2,6 +2,10 @@
 
 GitLens is a GitHub repository analysis workspace for developers. Explore a repository, ask questions about its code, generate a summary, and look for potentially similar public repositories.
 
+**Live app:** [gitlens-six.vercel.app](https://gitlens-six.vercel.app)
+
+**Repository:** [github.com/JAYESH745-cmd/GitLens](https://github.com/JAYESH745-cmd/GitLens)
+
 ## Features
 
 - **Repository chat:** Ask questions about selected files in a GitHub repository. Free chat uses Google Gemini; users with an active paid plan use OpenAI GPT.
@@ -14,9 +18,11 @@ Answers are based on selected repository files and may be incomplete. Verify imp
 
 ## Getting started
 
-Requirements: Node.js, npm, a Gemini API key, and PostgreSQL for account and saved-history features. A GitHub token increases API limits and enables additional search capabilities.
+Requirements: Node.js 22, npm, a Gemini API key, and PostgreSQL for account and saved-history features. A GitHub token increases API limits and enables additional search capabilities.
 
 ```bash
+git clone https://github.com/JAYESH745-cmd/GitLens.git
+cd GitLens
 npm install
 npm run setup:local
 ```
@@ -29,7 +35,7 @@ npm run prisma:deploy
 npm run dev
 ```
 
-Open [http://gitlens-six.vercel.app](http://gitlens-six.vercel.app). The setup check reports missing settings without printing their values. See [local setup](docs/LOCAL_SETUP.md) for more details.
+Open [http://localhost:3000](http://localhost:3000). The setup check reports missing settings without printing their values. See [local setup](docs/LOCAL_SETUP.md) for more details.
 
 ## AI providers
 
@@ -39,7 +45,12 @@ Open [http://gitlens-six.vercel.app](http://gitlens-six.vercel.app). The setup c
 
 ## Deploying on Vercel
 
-Import the repository into Vercel and add your production environment variables in the project settings. Set `NEXT_PUBLIC_APP_URL` to the deployed URL and configure the GitHub OAuth callback as `https://your-domain/api/auth/callback/github`. Configure both database URLs; the build runs database migrations. Add any optional integration keys only when their features are needed. Redeploy after changing environment variables.
+1. Import this repository into Vercel.
+2. In **Project Settings → Environment Variables**, add the production values for `GEMINI_API_KEY`, `GITHUB_TOKEN`, `AUTH_GITHUB_ID`, `AUTH_GITHUB_SECRET`, `AUTH_SECRET`, `DATABASE_URL`, and `DIRECT_URL`. Set `AUTH_TRUST_HOST=true`.
+3. Set `NEXT_PUBLIC_APP_URL` to your deployed HTTPS URL. Configure the GitHub OAuth callback as `https://your-domain/api/auth/callback/github`.
+4. Deploy the project. The build runs database migrations, so the direct database connection must be reachable. Redeploy after changing environment variables.
+
+For paid GPT chat, add `OPENAI_API_KEY` and configure the payment integration. Add Upstash, email, and other integration credentials when you need those features.
 
 Never commit real credentials. Keep your local values in `.env.local` and configure production secrets in Vercel.
 
