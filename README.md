@@ -1,68 +1,74 @@
-# GitLens
+<div align="center">
 
-GitLens is a GitHub repository analysis workspace for developers. Explore a repository, ask questions about its code, generate a summary, and look for potentially similar public repositories.
+![GitLens — talk with your codebase](public/og.png)
 
-**Live app:** [gitlens-six.vercel.app](https://gitlens-six.vercel.app)
+# Meet your codebase, faster.
 
-**Repository:** [github.com/JAYESH745-cmd/GitLens](https://github.com/JAYESH745-cmd/GitLens)
+**Turn a GitHub repository into a conversation.**
 
-## Features
+Understand unfamiliar code, explore its architecture, check for security risks, and discover similar repositories—all from one workspace.
 
-- **Repository chat:** Ask questions about selected files in a GitHub repository. Free chat uses Google Gemini; users with an active paid plan use OpenAI GPT.
-- **Repository summaries:** Get a guided overview of a repository's purpose, main components, technologies, and setup, based on sampled files.
-- **Find similar repositories:** Search a limited selection of public GitHub repositories and compare file content hashes. Results are leads, not proof of copying or an exhaustive search.
-- **Repository intelligence:** Explore supported code structure, dependency relationships, architecture diagrams, and security analysis.
-- **GitHub sign-in and saved history:** Sign in to access account features and persist chat history.
+[**Try GitLens →**](https://gitlens-six.vercel.app) &nbsp; · &nbsp; [Explore the features](#what-you-can-do) &nbsp; · &nbsp; [Developer setup](docs/LOCAL_SETUP.md)
 
-Answers are based on selected repository files and may be incomplete. Verify important details against the source code. Repository chat sends selected source files to the AI provider for the user's plan.
+</div>
 
-## Getting started
+---
 
-Requirements: Node.js 22, npm, a Gemini API key, and PostgreSQL for account and saved-history features. A GitHub token increases API limits and enables additional search capabilities.
+## Your next repository shouldn't feel like a maze
 
-```bash
-git clone https://github.com/JAYESH745-cmd/GitLens.git
-cd GitLens
-npm install
-npm run setup:local
-```
+You open a GitHub project and immediately have questions: What does it do? Where should I start? How do the pieces fit together? Has someone built something similar?
 
-Add credentials to `.env.local` in the project root. At minimum, set `GEMINI_API_KEY` for free repository chat and `AUTH_SECRET` for authentication. Configure `AUTH_GITHUB_ID`, `AUTH_GITHUB_SECRET`, `DATABASE_URL`, and `DIRECT_URL` for GitHub sign-in and saved history. Use a pooled PostgreSQL URL for `DATABASE_URL` and a direct URL for `DIRECT_URL`.
+GitLens helps you go from a repository URL to useful answers. Whether you're exploring an open-source project, getting familiar with a new codebase, or reviewing your own work, you can start with the questions that matter to you.
 
-```bash
-npm run setup:local -- --check
-npm run prisma:deploy
-npm run dev
-```
+## What you can do
 
-Open [http://localhost:3000](http://localhost:3000). The setup check reports missing settings without printing their values. See [local setup](docs/LOCAL_SETUP.md) for more details.
+### 💬 Talk to a repository
 
-## AI providers
+Ask questions in plain language and get answers based on selected files from the project. Dig into a feature, understand a dependency, or find your way around an unfamiliar codebase.
 
-- Set `GEMINI_API_KEY` for free repository chat. The default model is `gemini-3.1-flash-lite`; `GEMINI_CHAT_MODEL` can override it.
-- Set `OPENAI_API_KEY` for paid repository chat. `OPENAI_CHAT_MODEL` can override its default model.
-- Similar-repository search uses GitHub search and content hashes; it does not require an AI provider key.
+> Try asking: **“Where should I start if I want to understand how this project works?”**
 
-## Deploying on Vercel
+### ✨ Get the big picture in one click
 
-1. Import this repository into Vercel.
-2. In **Project Settings → Environment Variables**, add the production values for `GEMINI_API_KEY`, `GITHUB_TOKEN`, `AUTH_GITHUB_ID`, `AUTH_GITHUB_SECRET`, `AUTH_SECRET`, `DATABASE_URL`, and `DIRECT_URL`. Set `AUTH_TRUST_HOST=true`.
-3. Set `NEXT_PUBLIC_APP_URL` to your deployed HTTPS URL. Configure the GitHub OAuth callback as `https://your-domain/api/auth/callback/github`.
-4. Deploy the project. The build runs database migrations, so the direct database connection must be reachable. Redeploy after changing environment variables.
+Choose **Summarize repository** in chat for an overview of the project's purpose, main components, technologies, and getting-started information. It's a useful first stop when a repository is new to you.
 
-For paid GPT chat, add `OPENAI_API_KEY` and configure the payment integration. Add Upstash, email, and other integration credentials when you need those features.
+### 🔎 Find similar repositories
 
-Never commit real credentials. Keep your local values in `.env.local` and configure production secrets in Vercel.
+Wondering whether a project already exists under another name? Choose **Find similar repositories** in chat to search public GitHub repositories and compare matching file contents. Results show the evidence found so you can explore potential matches yourself.
 
-## Development
+### 🗺️ See how the pieces connect
 
-```bash
-npm run typecheck
-npm test
-npm run lint
-npm run build
-```
+Explore repository structure, dependencies, and architecture views to get a clearer picture of how a project is organized. Generate diagrams to help you navigate the code visually.
 
-## License
+### 🛡️ Explore security findings
 
-This project is licensed under the [MIT License](LICENSE). Original copyright and attribution notices are retained; GitLens modifications are credited separately. See [third-party notices](THIRD_PARTY_NOTICES.md) for additional information.
+Run security and dependency checks to surface potential issues for review. Use the results as a starting point for investigating risks in the codebase.
+
+### 📁 Keep your work together
+
+Sign in with GitHub to access your dashboard and return to your saved chat history as you explore repositories.
+
+## Get started
+
+1. Visit [GitLens](https://gitlens-six.vercel.app).
+2. Enter a GitHub repository URL or choose a repository to explore.
+3. Open the chat and ask a question, or use **Summarize repository** or **Find similar repositories**.
+4. Explore the architecture and security tools when you want to dig deeper.
+
+No repository on your computer? Start with a public GitHub project you're curious about.
+
+## Built for the questions developers actually ask
+
+- **“What does this project do?”** Start with a summary.
+- **“Where is this feature implemented?”** Ask the repository chat.
+- **“How does the code fit together?”** Explore its structure and diagrams.
+- **“Is there something like this on GitHub?”** Search for similar repositories.
+- **“What should I review?”** Check the security findings.
+
+---
+
+GitLens uses selected repository files, so answers and summaries may not cover every part of a project. Similarity search considers a limited set of public GitHub repositories; matching files are evidence to investigate, not proof of copying. Review AI answers and security findings against the source.
+
+**Want to run GitLens yourself?** See the [developer setup guide](docs/LOCAL_SETUP.md).
+
+Released under the [MIT License](LICENSE). See [third-party notices](THIRD_PARTY_NOTICES.md).
